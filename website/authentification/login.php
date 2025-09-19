@@ -29,7 +29,7 @@ require_once "../bdd/bdd.php";
       <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
     <?php endif; ?>
 
-    <form class="auth-form" method="post" action="login_action.php">
+    <form class="auth-form" method="post" action="../bdd/login_action.php">
       <label for="email">Adresse e-mail</label>
       <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
 
