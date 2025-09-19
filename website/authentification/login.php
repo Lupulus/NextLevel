@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "bd.php";
+require_once "../bdd/bd.php";
 ?>
 
 <!DOCTYPE html>

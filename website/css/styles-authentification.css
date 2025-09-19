@@ -32,6 +32,11 @@ main.content {
   margin-bottom: 0px;
   margin-top: -1px;
 }
+.enregistrement { 
+  grid-area: title; 
+  margin-bottom: 0px;
+  margin-top: -1px;
+}
 .auth-form { grid-area: form; }
 .muted     { 
   grid-area: muted;

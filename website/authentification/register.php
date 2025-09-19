@@ -43,14 +43,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- Barre de navigation -->
   <header class="nav">
     <div class="nav__inner container">
-      <a class="brand" href="../index.php"><span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span></a>
+      <a class="brand" href="../index.php" aria-label="Retour à l'accueil">
+        <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
+      </a>
     </div>
   </header>
 
   <!-- Formulaire -->
   <main class="container content">
-    <h1>Créer un compte</h1>
-    <p>Rejoignez NextLevel pour classifier vos jeux.</p>
+    <h1 class="enregistrement">Créer un compte</h1>
 
     <?php if ($message): ?>
       <div class="alert error"><?php echo htmlspecialchars($message); ?></div>
