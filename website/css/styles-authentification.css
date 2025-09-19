@@ -88,6 +88,7 @@ p  { color: #0C33C2; }
   height:48px; width:auto; display:block; margin: 12px auto; margin-bottom: 100px; /* centré */
 }
 
+/* Mdp oublié */
 .forgot {
   margin-top: -35px;
   text-align: left;   /* aligne à droite sous le champ */
@@ -102,6 +103,40 @@ p  { color: #0C33C2; }
 .forgot a:hover {
   text-decoration: underline;
 }
+
+/* Bouton général */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Bouton principal customisé */
+.btn--primary {
+  background: linear-gradient(135deg, #0C33C2, #2D4FF2);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 8px rgba(12, 51, 194, 0.3);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #09238A, #1B37D1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(12, 51, 194, 0.4);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(12, 51, 194, 0.3);
+}
+
 
 /* Responsive : sur petit écran la grille devient mono-colonne */
 @media (max-width: 560px){
