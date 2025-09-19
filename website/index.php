@@ -1,16 +1,30 @@
 <?php
-// index.php
 session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-// Onglet actif via ?tab=accueil|classifier|categories|apropos|contact
+// ✅ Vérification de session (affiche un message si connecté ou pas)
+if (isset($_SESSION['user_id'])) {
+    echo "<p style='background:lightgreen;padding:10px;'>✅ Connecté en tant que "
+        . htmlspecialchars($_SESSION['user_nom'])
+        . " (ID: " . $_SESSION['user_id'] . ")</p>";
+} else {
+    echo "<p style='background:lightcoral;padding:10px;'>❌ Pas connecté</p>";
+}
+
+// Onglet actif via ?tab=accueil|apropos|contact
 $tab = $_GET['tab'] ?? 'accueil';
 $tabs = [
-  'accueil'    => 'Accueil',
-  'apropos'    => 'À propos',
-  'contact'    => 'Contact'
+  'accueil' => 'Accueil',
+  'apropos' => 'À propos',
+  'contact' => 'Contact'
 ];
-function isActive($key, $current){ return $key === $current ? 'is-active' : ''; }
+
+function isActive($key, $current) {
+    return $key === $current ? 'is-active' : '';
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
