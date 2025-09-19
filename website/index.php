@@ -36,7 +36,6 @@ function isActive($key, $current){ return $key === $current ? 'is-active' : ''; 
       </nav>
 
       <div class="nav__cta">
-        <!-- Lien placeholder : crée login.php plus tard si besoin -->
         <a class="btn btn--primary" href="authentification/login.php">Connexion / Inscription</a>
       </div>
     </div>

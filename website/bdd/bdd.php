@@ -1,6 +1,6 @@
 <?php
 //connexion a la base Postgre
-$host = "localhost";
+$host = "192.168.3.126";
 $port = "5432";
 $dbname = "postgres";
 $user = "postgres";
