@@ -39,7 +39,7 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
       </nav>
 
       <div class="nav_authentification">
-        <a class="btn btn--primary<?= activeClass($isAuth); ?>" href="authentification/login.php">CONNEXION</a>
+        <a class="btn btn--primary" href="authentification/login.php">CONNEXION</a>
       </div>
     </div>
   </header>
