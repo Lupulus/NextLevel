@@ -12,7 +12,7 @@ if (!$email || !$password) {
 }
 
 // requete prepare pour chercher l'utilisateur
-$stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email LIMIT 1");
+$stmt = $pdo->prepare("SELECT * FROM utilisateurs  WHERE email = :email LIMIT 1");
 $stmt->execute(['email' => $email]);
 $user = $stmt->fetch();
 
