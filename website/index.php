@@ -23,8 +23,8 @@ function isActive($key, $current){ return $key === $current ? 'is-active' : ''; 
   <!-- Top Nav -->
   <header class="nav">
     <div class="nav__inner container">
-      <a class="brand" href="?tab=accueil" aria-label="Retour à l'accueil">
-        <span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span>
+      <a class="brand" href="index.php" aria-label="Retour à l'accueil">
+        <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
       </a>
 
       <nav class="tabs" aria-label="Navigation principale">
