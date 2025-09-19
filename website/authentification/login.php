@@ -1,14 +1,6 @@
 <?php
-// login.php
 session_start();
-
-$error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
-
-    //METTRE ICI la vérif BDD
-}
+require_once "bd.php";
 ?>
 
 <!DOCTYPE html>
@@ -35,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
     <?php endif; ?>
 
-    <form class="auth-form" method="post">
+    <form class="auth-form" method="post" action="login_action.php">
       <label for="email">Adresse e-mail</label>
       <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
 
