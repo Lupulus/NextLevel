@@ -36,21 +36,26 @@ function isActive($key, $current) {
 <body>
   <!-- Top Nav -->
   <header class="nav">
-    <div class="nav__inner container">
+    <div class="nav_global container">
+
       <a class="brand" href="index.php" aria-label="Retour à l'accueil">
         <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
       </a>
 
-      <nav class="tabs" aria-label="Navigation principale">
-        <?php foreach ($tabs as $key => $label): ?>
-          <a class="tab <?php echo isActive($key, $tab); ?>" href="?tab=<?php echo $key; ?>">
-            <?php echo htmlspecialchars($label, ENT_QUOTES); ?>
-          </a>
-        <?php endforeach; ?>
-      </nav>
+      <div class="nav_jeux">
+        <a class="btn btn--primary" href="index.php">JEUX</a>
+      </div>
 
-      <div class="nav__cta">
-        <a class="btn btn--primary" href="authentification/login.php">Connexion / Inscription</a>
+      <div class="nav_actu">
+        <a class="btn btn--primary" href="actu/actu.php">ACTU GAMING</a>
+      </div>
+
+      <div class="nav_bonsplans">
+        <a class="btn btn--primary" href="bonsplans/bonsplans.php">BONS PLANS</a>
+      </div>
+
+      <div class="nav_authentification">
+        <a class="btn btn--primary" href="authentification/login.php">CONNEXION</a>
       </div>
     </div>
   </header>
