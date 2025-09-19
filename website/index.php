@@ -1,30 +1,16 @@
 <?php
+// index.php
 session_start();
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
-// ✅ Vérification de session (affiche un message si connecté ou pas)
-if (isset($_SESSION['user_id'])) {
-    echo "<p style='background:lightgreen;padding:10px;'>✅ Connecté en tant que "
-        . htmlspecialchars($_SESSION['user_nom'])
-        . " (ID: " . $_SESSION['user_id'] . ")</p>";
-} else {
-    echo "<p style='background:lightcoral;padding:10px;'>❌ Pas connecté</p>";
-}
-
-// Onglet actif via ?tab=accueil|apropos|contact
+// Onglet actif via ?tab=accueil|classifier|categories|apropos|contact
 $tab = $_GET['tab'] ?? 'accueil';
 $tabs = [
-  'accueil' => 'Accueil',
-  'apropos' => 'À propos',
-  'contact' => 'Contact'
+  'accueil'    => 'Accueil',
+  'apropos'    => 'À propos',
+  'contact'    => 'Contact'
 ];
-
-function isActive($key, $current) {
-    return $key === $current ? 'is-active' : '';
-}
+function isActive($key, $current){ return $key === $current ? 'is-active' : ''; }
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,26 +22,21 @@ function isActive($key, $current) {
 <body>
   <!-- Top Nav -->
   <header class="nav">
-    <div class="nav_global container">
-
-      <a class="brand" href="index.php" aria-label="Retour à l'accueil">
-        <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
+    <div class="nav__inner container">
+      <a class="brand" href="?tab=accueil" aria-label="Retour à l'accueil">
+        <span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span>
       </a>
 
-      <div class="nav_jeux">
-        <a class="btn btn--primary" href="index.php">JEUX</a>
-      </div>
+      <nav class="tabs" aria-label="Navigation principale">
+        <?php foreach ($tabs as $key => $label): ?>
+          <a class="tab <?php echo isActive($key, $tab); ?>" href="?tab=<?php echo $key; ?>">
+            <?php echo htmlspecialchars($label, ENT_QUOTES); ?>
+          </a>
+        <?php endforeach; ?>
+      </nav>
 
-      <div class="nav_actu">
-        <a class="btn btn--primary" href="actu/actu.php">ACTU GAMING</a>
-      </div>
-
-      <div class="nav_bonsplans">
-        <a class="btn btn--primary" href="bonsplans/bonsplans.php">BONS PLANS</a>
-      </div>
-
-      <div class="nav_authentification">
-        <a class="btn btn--primary" href="authentification/login.php">CONNEXION</a>
+      <div class="nav__cta">
+        <a class="btn btn--primary" href="authentification/login.php">Connexion / Inscription</a>
       </div>
     </div>
   </header>
