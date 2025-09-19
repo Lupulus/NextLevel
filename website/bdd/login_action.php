@@ -20,10 +20,10 @@ if ($user && password_verify($password, $user['mot_de_passe'])) {  // verificati
     // connexion reussite
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_nom'] = $user['nom'];
-    header("../index.php"); // Redirection vers accueil
+    header("Location: ../index.php"); // Redirection vers accueil
     exit;
 } else {
     $_SESSION['error'] = "Email ou mot de passe incorrect.";
-    header(header: "../authentification/login.php");
+    header(header: "Location: ../authentification/login.php");
     exit;
 }
