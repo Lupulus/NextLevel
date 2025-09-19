@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button class="btn btn--primary" type="submit">Se connecter</button>
     </form>
 
-    <p class="muted">Pas encore de compte ? <a href="#">Inscrivez-vous</a></p>
+    <p class="muted">Pas encore de compte ? <a href="register.php">Inscrivez-vous</a></p>
   </main>
 </body>
 </html>

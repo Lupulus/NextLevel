@@ -1,0 +1,27 @@
+.auth-form{
+  display:grid;
+  gap:14px;
+  max-width:420px;
+  margin-top:20px;
+}
+.auth-form input{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+}
+.auth-form input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--ring);
+}
+.alert.error{
+  background:#ff555522;
+  color:#ff7777;
+  border:1px solid #ff7777;
+  padding:10px 12px;
+  border-radius:8px;
+  margin-bottom:16px;
+}
+.muted{ color:var(--muted); margin-top:12px; }
