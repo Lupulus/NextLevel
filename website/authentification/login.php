@@ -20,17 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="../css/styles-authentification.css" />
 </head>
 <body>
-  <!-- Barre de navigation -->
+  <!-- Formulaire -->
   <header class="nav">
     <div class="nav__inner container">
-      <a class="brand" href="../index.php"><span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span></a>
+      <a class="brand" href="../index.php" aria-label="Retour à l'accueil">
+        <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
+      </a>
     </div>
   </header>
-
-  <!-- Formulaire -->
   <main class="container content">
-    <h1>Connexion</h1>
-    <p>Connectez-vous pour accéder à NextLevel.</p>
+    <h1 class="connexion">Connexion</h1>
 
     <?php if ($error): ?>
       <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
@@ -42,6 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <label for="password">Mot de passe</label>
       <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+      <p class="forgot">
+        <a href="forgot-password.php">Mot de passe oublié ?</a>
+      </p>
 
       <button class="btn btn--primary" type="submit">Se connecter</button>
     </form>
