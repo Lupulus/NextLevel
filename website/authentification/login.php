@@ -1,5 +1,7 @@
 <?php
 session_start();
+$error = '';
+
 require_once "../bdd/bdd.php";
 ?>
 
