@@ -1,0 +1,29 @@
+<?php
+session_start();
+require_once "bd.php"; // connexion a la bdd
+
+$email = $_POST['email'] ?? '';
+$password = $_POST['password'] ?? '';
+
+if (!$email || !$password) {
+    $_SESSION['error'] = "Veuillez remplir tous les champs.";
+    header("login.php");
+    exit;
+}
+
+// requete prepare pour chercher l'utilisateur
+$stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email LIMIT 1");
+$stmt->execute(['email' => $email]);
+$user = $stmt->fetch();
+
+if ($user && password_verify($password, $user['mot_de_passe'])) {  // verification mot de passe
+    // connexion reussite
+    $_SESSION['user_id'] = $user['id'];
+    $_SESSION['user_nom'] = $user['nom'];
+    header("index.php"); // Redirection vers accueil
+    exit;
+} else {
+    $_SESSION['error'] = "Email ou mot de passe incorrect.";
+    header(header: "login.php");
+    exit;
+}
