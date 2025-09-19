@@ -2,14 +2,17 @@
 // index.php
 session_start();
 
-// Onglet actif via ?tab=accueil|classifier|categories|apropos|contact
-$tab = $_GET['tab'] ?? 'accueil';
-$tabs = [
-  'accueil'    => 'Accueil',
-  'apropos'    => 'À propos',
-  'contact'    => 'Contact'
-];
-function isActive($key, $current){ return $key === $current ? 'is-active' : ''; }
+// Détection du chemin courant (ex: /actu/actu.php)
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
+
+// Flags d’onglet actif (selon l’URL)
+$isJeux      = $path === '/' || basename($path) === 'index.php';
+$isActu      = str_contains($path, '/actu/');
+$isBonsPlans = str_contains($path, '/bonsplans/');
+$isAuth      = str_contains($path, '/authentification/');
+
+// Petite fonction utilitaire
+function activeClass(bool $isActive): string { return $isActive ? ' is-active' : ''; }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -25,43 +28,31 @@ function isActive($key, $current){ return $key === $current ? 'is-active' : ''; 
     <div class="nav_global container">
 
       <a class="brand" href="index.php" aria-label="Retour à l'accueil">
-        <img src="../assets/logo1.png" alt="NextLevel Logo" class="brand__img">
+        <!-- Ajuste le chemin du logo selon ton arborescence -->
+        <img src="assets/logo1.png" alt="NextLevel Logo" class="brand__img">
       </a>
 
-      <div class="nav_jeux">
-        <a class="btn btn--primary" href="index.php">JEUX</a>
-      </div>
-
-      <div class="nav_actu">
-        <a class="btn btn--primary" href="actu/actu.php">ACTU GAMING</a>
-      </div>
-
-      <div class="nav_bonsplans">
-        <a class="btn btn--primary" href="bonsplans/bonsplans.php">BONS PLANS</a>
-      </div>
+      <nav class="nav_tabs" aria-label="Navigation principale">
+        <a class="btn btn--tab<?= activeClass($isJeux); ?>" href="index.php">JEUX</a>
+        <a class="btn btn--tab<?= activeClass($isActu); ?>" href="actu/actu.php">ACTU GAMING</a>
+        <a class="btn btn--tab<?= activeClass($isBonsPlans); ?>" href="bonsplans/bonsplans.php">BONS PLANS</a>
+      </nav>
 
       <div class="nav_authentification">
-        <a class="btn btn--primary" href="authentification/login.php">CONNEXION</a>
+        <a class="btn btn--primary<?= activeClass($isAuth); ?>" href="authentification/login.php">CONNEXION</a>
       </div>
     </div>
   </header>
 
   <!-- Page content -->
   <main class="container content">
-    <?php if ($tab === 'accueil'): ?>
-      <h1>Bienvenue sur NextLevel</h1>
-    <?php elseif ($tab === 'apropos'): ?>
-      <h1>À propos</h1>
-      <p>NextLevel est un outil open-source pour classifier les sites web.</p>
-    <?php elseif ($tab === 'contact'): ?>
-      <h1>Contact</h1>
-      <p>Écrivez-nous à <a href="mailto:contact@nextlevel.dev">contact@nextlevel.dev</a>.</p>
-    <?php endif; ?>
+    <h1>Bienvenue sur NextLevel</h1>
+    <p>Choisissez un onglet ci-dessus pour continuer.</p>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <small>© <?php echo date('Y'); ?> NextLevel. Tous droits réservés.</small>
+      <small>© <?= date('Y'); ?> NextLevel. Tous droits réservés.</small>
     </div>
   </footer>
 </body>
