@@ -5,6 +5,9 @@ session_start();
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
+    $firstname = $_POST['firstname'] ?? '';
+    $name = $_POST['name'] ?? '';
+    $pseudo = $_POST['pseudo'] ?? '';
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm'] ?? '';
 
@@ -40,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- Barre de navigation -->
   <header class="nav">
     <div class="nav__inner container">
-      <a class="brand" href="index.php"><span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span></a>
+      <a class="brand" href="../index.php"><span class="brand__logo">⬡</span> <span class="brand__name">NextLevel</span></a>
     </div>
   </header>
 
