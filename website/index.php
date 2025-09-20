@@ -39,13 +39,17 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
       </nav>
 
       <div class="nav_authentification">
-        <a class="btn btn--primary" href="authentification/login.php">CONNEXION</a>
+        <a class="btn btn--primary" href="authentification/login.php">
+          <img src="assets/icon-profile.png" alt="" class="icon-profile">
+          CONNEXION
+        </a>
       </div>
     </div>
   </header>
 
   <!-- Page content -->
   <main class="container content">
+    <?php include __DIR__ . '/banner_render_file.php'; ?>
     <h1>Bienvenue sur NextLevel</h1>
     <p>Choisissez un onglet ci-dessus pour continuer.</p>
   </main>
