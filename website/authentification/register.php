@@ -38,7 +38,7 @@ unset($_SESSION['register_errors'], $_SESSION['register_old']);
       </div>
     <?php endif; ?>
 
-    <form class="auth-form" method="post" action="register_action.php">
+    <form class="auth-form" method="post" action="../bdd/register_action.php">
       <label for="email">Adresse e-mail</label>
       <input type="email" id="email" name="email"
              value="<?php echo htmlspecialchars($old['email'] ?? ''); ?>"
