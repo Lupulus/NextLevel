@@ -69,7 +69,7 @@ try {
 
     // Insertion dans la table
     $insert = $pdo->prepare("INSERT INTO utilisateurs (pseudo, role, prenom, nom, email, mot_de_passe)
-                             VALUES (:email, :prenom, :nom, :pseudo, :mot_de_passe)");
+                             VALUES (:pseudo, membre, :prenom, :nom, :email, :mot_de_passe)");
     $insert->execute([
         ":email" => $email,
         ":prenom" => $prenom,
