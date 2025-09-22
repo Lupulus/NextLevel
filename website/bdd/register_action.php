@@ -4,7 +4,7 @@ session_start();
 require_once "bdd.php"; // Connexion à PostgreSQL via PDO
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
 
@@ -48,19 +48,19 @@ if (strlen($password) < 6) {
 if (!empty($errors)) {
     $_SESSION['register_errors'] = $errors;
     $_SESSION['register_old'] = $old;
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
 
 try {
     // Vérifier si email ou pseudo existent déjà
-    $check = $pdo->prepare("SELECT 1 FROM users WHERE email = :email OR pseudo = :pseudo LIMIT 1");
+    $check = $pdo->prepare("SELECT 1 FROM utilisateurs WHERE email = :email OR pseudo = :pseudo LIMIT 1");
     $check->execute([":email" => $email, ":pseudo" => $pseudo]);
 
     if ($check->rowCount() > 0) {
         $_SESSION['register_errors'] = ["Cet e-mail ou ce pseudo est déjà utilisé."];
         $_SESSION['register_old'] = $old;
-        header("Location: register.php");
+        header("Location: ../authentification/register.php");
         exit;
     }
 
@@ -68,23 +68,24 @@ try {
     $hashedPassword = password_hash($mot_de_passe, PASSWORD_BCRYPT);
 
     // Insertion dans la table
-    $insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, mot_de_passe)
-                             VALUES (:email, :prenom, :nom, :pseudo, :mot_de_passe)");
+    $insert = $pdo->prepare("INSERT INTO utilisateurs (pseudo, role, prenom, nom, email, mot_de_passe)
+                             VALUES (:pseudo, membre, :prenom, :nom, :email, :mot_de_passe)");
     $insert->execute([
         ":email" => $email,
         ":prenom" => $prenom,
+        ":role" => $role,
         ":nom" => $nom,
         ":pseudo" => $pseudo,
         ":password" => $hashedPassword
     ]);
 
-    // Redirection avec message de succès
-    header("Location: login.php?success=1");
+    // Redirection 
+    header("Location: login.php");
     exit;
 
 } catch (PDOException $e) {
     $_SESSION['register_errors'] = ["Erreur serveur : " . htmlspecialchars($e->getMessage())];
     $_SESSION['register_old'] = $old;
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
