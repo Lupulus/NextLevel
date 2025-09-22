@@ -1,35 +1,12 @@
 <?php
-// register.php
 session_start();
 
-$message = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['email'] ?? '';
-    $firstname = $_POST['firstname'] ?? '';
-    $name = $_POST['name'] ?? '';
-    $pseudo = $_POST['pseudo'] ?? '';
-    $password = $_POST['password'] ?? '';
-    $confirm = $_POST['confirm'] ?? '';
+// Récupération des erreurs si elles existent
+$errors = $_SESSION['register_errors'] ?? [];
+$old    = $_SESSION['register_old'] ?? [];
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Adresse e-mail invalide.";
-    } elseif ($password !== $confirm) {
-        $message = "Les mots de passe ne correspondent pas.";
-    } elseif (strlen($firstname) < 3) {
-        $message = "Le prénom doit contenir au moins 3 caractères.";
-    } elseif (strlen($name) < 3) {
-        $message = "Le nom doit contenir au moins 3 caractères.";
-    } elseif (strlen($pseudo) < 4) {
-        $message = "Le pseudo doit contenir au moins 3 caractères.";
-    } elseif (strlen($password) < 6) {
-        $message = "Le mot de passe doit contenir au moins 6 caractères.";
-    } else {
-        // ⚠️ Normalement ici on enregistre en BDD
-        $_SESSION['user'] = $email;
-        header('Location: index.php');
-        exit;
-    }
-}
+// Ne pas répéter les messages
+unset($_SESSION['register_errors'], $_SESSION['register_old']);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -53,22 +30,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <main class="container content">
     <h1 class="enregistrement">Créer un compte</h1>
 
-    <?php if ($message): ?>
-      <div class="alert error"><?php echo htmlspecialchars($message); ?></div>
+    <?php if (!empty($errors)): ?>
+      <div class="alert error">
+        <?php foreach ($errors as $err): ?>
+          <p><?php echo htmlspecialchars($err); ?></p>
+        <?php endforeach; ?>
+      </div>
     <?php endif; ?>
 
     <form class="auth-form" method="post" action="../bdd/register_action.php">
       <label for="email">Adresse e-mail</label>
-      <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
+      <input type="email" id="email" name="email"
+             value="<?php echo htmlspecialchars($old['email'] ?? ''); ?>"
+             placeholder="exemple@mail.com" required />
 
       <label for="firstname">Prénom</label>
-      <input type="firstname" id="firstname" name="firstname" placeholder="Charlie" required />
+      <input type="text" id="firstname" name="firstname"
+             value="<?php echo htmlspecialchars($old['firstname'] ?? ''); ?>"
+             placeholder="Charlie" required />
 
       <label for="name">Nom</label>
-      <input type="name" id="name" name="name" placeholder="Chaplin" required />
+      <input type="text" id="name" name="name"
+             value="<?php echo htmlspecialchars($old['name'] ?? ''); ?>"
+             placeholder="Chaplin" required />
 
       <label for="pseudo">Pseudo</label>
-      <input type="pseudo" id="pseudo" name="pseudo" placeholder="Chouchou" required />
+      <input type="text" id="pseudo" name="pseudo"
+             value="<?php echo htmlspecialchars($old['pseudo'] ?? ''); ?>"
+             placeholder="Chouchou" required />
 
       <label for="password">Mot de passe</label>
       <input type="password" id="password" name="password" placeholder="••••••••" required />
