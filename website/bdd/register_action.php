@@ -43,7 +43,7 @@ if (strlen($password) < 6) {
     $errors[] = "Le mot de passe doit contenir au moins 6 caractères.";
 }
 
-// Si erreurs  retour au formulaire
+// Si erreurs → retour au formulaire
 if (!empty($errors)) {
     $_SESSION['register_errors'] = $errors;
     $_SESSION['register_old'] = $old;
@@ -52,8 +52,8 @@ if (!empty($errors)) {
 }
 
 try {
-    // Vérifier si email ou pseudo existent deja
-    $check = $pdo->prepare("SELECT 1 FROM utilisateurs WHERE email = :email OR pseudo = :pseudo LIMIT 1");
+    // Vérifier si email ou pseudo existent déjà
+    $check = $pdo->prepare("SELECT 1 FROM users WHERE email = :email OR pseudo = :pseudo LIMIT 1");
     $check->execute([":email" => $email, ":pseudo" => $pseudo]);
 
     if ($check->rowCount() > 0) {
@@ -64,20 +64,18 @@ try {
     }
 
     // Hasher le mot de passe
-$hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-$insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, password, role)
-                         VALUES (:email, :prenom, :nom, :pseudo, :password, :role)");
-
-$insert->execute([
-    ":email" => $email,
-    ":prenom" => $prenom,
-    ":nom" => $nom,
-    ":pseudo" => $pseudo,
-    ":password" => $hashedPassword,
-    ":role" => "membre" 
-]);
-
+    // ✅ Insertion sans rôle
+    $insert = $pdo->prepare("INSERT INTO users (email, prenom, nom, pseudo, password)
+                             VALUES (:email, :prenom, :nom, :pseudo, :password)");
+    $insert->execute([
+        ":email" => $email,
+        ":prenom" => $prenom,
+        ":nom" => $nom,
+        ":pseudo" => $pseudo,
+        ":password" => $hashedPassword
+    ]);
 
     // Redirection vers login avec message de succès
     header("Location: ../authentification/login.php?success=1");
