@@ -143,9 +143,9 @@ p { color: var(--muted); }
 .moment-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr); /* 5 colonnes */
-  grid-template-rows: repeat(2, 250px); /* 2 lignes de hauteur fixe */
+  grid-template-rows: repeat(2, 500px); /* 2 lignes de hauteur fixe */
   gap: 16px;
-  margin: 20px 0 40px;
+  margin: 20px 5% 40px 5%;
 }
 
 .moment-card {

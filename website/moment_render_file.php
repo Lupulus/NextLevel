@@ -2,16 +2,16 @@
 // moment_render_file.php
 // Pour l'instant contenu statique : 10 cadres avec placeholders
 $moments = [
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
-  ['img' => 'assets/moment1.jpg'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
+  ['img' => 'assets/moment1.png'],
 ];
 ?>
 <section class="moment-grid">
