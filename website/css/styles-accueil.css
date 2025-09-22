@@ -103,7 +103,7 @@ a{ color: inherit; text-decoration: none; }
 .card{
   background: var(--blanc);
   border: 1px solid var(--orange2);
-  border-radius: 12px;
+  border-radius: 50px;
   padding: 16px;
   margin: 16px 0;
 }
@@ -113,7 +113,7 @@ a{ color: inherit; text-decoration: none; }
   margin-left: 5%;
   margin-right: 5%;
   aspect-ratio: 21/5;   /* fixe la hauteur */
-  border-radius: 12px;
+  border-radius: 50px;
   overflow: hidden;       /* rogne l’image */
   border: 1px solid var(--orange2);
 }
@@ -135,6 +135,45 @@ h1{
   color: var(--bleu); 
 }
 p { color: var(--muted); }
+
+/* ================================= */
+/*      SECTION : EN CE MOMENT       */
+/* ================================= */
+
+.moment-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 colonnes */
+  grid-template-rows: repeat(2, 250px); /* 2 lignes de hauteur fixe */
+  gap: 16px;
+  margin: 20px 0 40px;
+}
+
+.moment-card {
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform .2s ease-in-out;
+}
+
+.moment-card:hover {
+  transform: scale(1.03);
+  cursor: pointer;
+}
+
+/* ================================= */
+/*       SECTION : ACTUALITES        */
+/* ================================= */
+
+/* ================================= */
+/* SECTION : TOP 10 DES JEUX DU MOIS */
+/* ================================= */
+
+/* ================================= */
+/*     SECTION : DERNIERES SORTIES   */
+/* ================================= */
 
 /* ====== Footer ====== */
 .footer{
