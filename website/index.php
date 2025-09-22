@@ -1,6 +1,7 @@
 <?php
 // index.php
 session_start();
+require_once __DIR__ . '/includes/auth.php';
 
 // Détection du chemin courant (ex: /actu/actu.php)
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
@@ -38,6 +39,9 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
         <a class="btn btn--tab<?= activeClass($isJeux); ?>" href="jeux/jeux.php">JEUX</a>
         <a class="btn btn--tab<?= activeClass($isActu); ?>" href="actu/actu.php">ACTU GAMING</a>
         <a class="btn btn--tab<?= activeClass($isAstuces); ?>" href="astuces/astuces.php">ASTUCES</a>
+        <?php if (is_admin()): ?>
+          <a class="btn btn--tab<?= activeClass(basename($path) === 'administration.php'); ?>" href="administration/administration.php">ADMINISTRATION</a>
+        <?php endif; ?>
       </nav>
 
       <div class="nav_authentification">

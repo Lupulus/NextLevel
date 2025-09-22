@@ -47,6 +47,13 @@ require_once "../bdd/bdd.php";
       <button class="btn btn--primary" type="submit">Se connecter</button>
     </form>
 
+    <?php if (!empty($_SESSION['error'])): ?>
+      <div class="alert error">
+        <?= htmlspecialchars($_SESSION['error']) ?>
+      </div>
+      <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
+
     <p class="muted">Pas encore de compte ? <a href="register.php">Inscrivez-vous</a></p>
   </main>
 </body>
