@@ -7,12 +7,12 @@ $password = $_POST['password'] ?? '';
 
 if (!$email || !$password) {
     $_SESSION['error'] = "Veuillez remplir tous les champs.";
-    header("../authentification/login.php");
+    header('Location:../authentification/login.php');
     exit;
 }
 
 // requete prepare pour chercher l'utilisateur
-$stmt = $pdo->prepare("SELECT * FROM utilisateurs  WHERE email = :email LIMIT 1");
+$stmt = $pdo->prepare("SELECT id, nom, email, mot_de_passe, role FROM utilisateurs WHERE email = :email LIMIT 1");
 $stmt->execute(['email' => $email]);
 $user = $stmt->fetch();
 
@@ -21,10 +21,10 @@ if ($user && password_verify($password, $user['mot_de_passe'])) {  // verificati
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_nom'] = $user['nom'];
     $_SESSION['user_role'] = $user['role'];
-    header("../index.php"); // Redirection vers accueil
+    header('Location: ../index.php'); // Redirection vers accueil
     exit;
 } else {
     $_SESSION['error'] = "Email ou mot de passe incorrect.";
-    header(header: "../authentification/login.php");
+    header('Location: ../authentification/login.php');
     exit;
 }
