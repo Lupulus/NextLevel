@@ -16,7 +16,7 @@ function is_admin(): bool {
   return user_role() === 'admin';
 }
 
-function require_login(string $redirect = '/authentification/login.php'): void {
+function require_login(string $redirect = '../authentification/login.php'): void {
   if (!is_logged_in()) {
     header('Location: ' . $redirect);
     exit;

@@ -1,5 +1,8 @@
 <?php
 // administration.php
+
+require_once __DIR__ . '/../includes/auth.php';
+require_admin('../authentification/login.php'); // si pas admin → login
 session_start();
 
 // Détection du chemin courant (ex: /actu/actu.php)
