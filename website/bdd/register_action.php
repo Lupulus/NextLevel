@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . "/bdd.php"; // Connexion à PostgreSQL via PDO
+require_once __DIR__ . "/bdd.php"; // Connexion a postgre
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: ../authentification/register.php");
@@ -39,7 +39,7 @@ if (!empty($errors)) {
 }
 
 try {
-    // Vérifier si email ou pseudo existent déjà
+    // Vérifier si email ou pseudo existent deja
     $check = $pdo->prepare("SELECT 1 FROM utilisateurs WHERE email = :email OR pseudo = :pseudo LIMIT 1");
     $check->execute([":email" => $email, ":pseudo" => $pseudo]);
 
@@ -53,15 +53,16 @@ try {
     // Hasher le mot de passe
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-    // ✅ Insertion dans les colonnes correctes
-    $insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, mot_de_passe, date_inscription)
-                             VALUES (:email, :prenom, :nom, :pseudo, :mot_de_passe, NOW())");
+
+    $insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, mot_de_passe, date_inscription, role)
+                             VALUES (:email, :prenom, :nom, :pseudo, :mot_de_passe, NOW(), :role)");
     $insert->execute([
         ":email" => $email,
         ":prenom" => $prenom,
         ":nom" => $nom,
         ":pseudo" => $pseudo,
-        ":mot_de_passe" => $hashedPassword
+        ":mot_de_passe" => $hashedPassword,
+        ":role" => "membre" 
     ]);
 
     header("Location: ../authentification/login.php?success=1");
