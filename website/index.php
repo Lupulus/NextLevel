@@ -6,9 +6,10 @@ session_start();
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 
 // Flags d’onglet actif (selon l’URL)
-$isJeux      = $path === '/' || basename($path) === 'index.php';
+$isAccueil      = $path === '/' || basename($path) === 'index.php';
+$isJeux      = str_contains($path, '/jeux/');
 $isActu      = str_contains($path, '/actu/');
-$isBonsPlans = str_contains($path, '/bonsplans/');
+$isAstuces = str_contains($path, '/astuces/');
 $isAuth      = str_contains($path, '/authentification/');
 
 // Petite fonction utilitaire
@@ -33,9 +34,10 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
       </a>
 
       <nav class="nav_tabs" aria-label="Navigation principale">
-        <a class="btn btn--tab<?= activeClass($isJeux); ?>" href="index.php">JEUX</a>
+        <a class="btn btn--tab<?= activeClass($isAccueil); ?>" href="index.php">ACCUEIL</a>
+        <a class="btn btn--tab<?= activeClass($isJeux); ?>" href="jeux/jeux.php">JEUX</a>
         <a class="btn btn--tab<?= activeClass($isActu); ?>" href="actu/actu.php">ACTU GAMING</a>
-        <a class="btn btn--tab<?= activeClass($isBonsPlans); ?>" href="bonsplans/bonsplans.php">BONS PLANS</a>
+        <a class="btn btn--tab<?= activeClass($isAstuces); ?>" href="astuces/astuces.php">ASTUCES</a>
       </nav>
 
       <div class="nav_authentification">
