@@ -10,10 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Récupération des donné
 $email    = trim($_POST['email'] ?? '');
-$prenom   = trim($_POST['prenom'] ?? '');
-$nom      = trim($_POST['nom'] ?? '');
+$prenom   = trim($_POST['firstname'] ?? '');
+$nom      = trim($_POST['name'] ?? '');
 $pseudo   = trim($_POST['pseudo'] ?? '');
-$password = $_POST['mot_de_passe'] ?? '';
+$password = $_POST['password'] ?? '';
 $confirm  = $_POST['confirm'] ?? '';
 
 $errors = [];
@@ -57,7 +57,7 @@ try {
 
     if ($check->rowCount() > 0) {
         $_SESSION['register_errors'] = ["Cet e-mail ou ce pseudo est déjà utilisé."];
-        header("Location: register.php");
+        header("Location: ../authentification/register.php");
         exit;
     }
 
