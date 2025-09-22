@@ -20,7 +20,7 @@ if ($user && password_verify($password, $user['mot_de_passe'])) {  // verificati
     // connexion reussite
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_nom'] = $user['nom'];
-    $_SESSION['role'] = $user['role'];
+    $_SESSION['user_role'] = $user['role'];
     header("../index.php"); // Redirection vers accueil
     exit;
 } else {
