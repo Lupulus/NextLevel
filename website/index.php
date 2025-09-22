@@ -56,7 +56,12 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
   <!-- Page content -->
   <main class="container content">
     <?php include __DIR__ . '/banner_render_file.php'; ?>
+
     <h1>EN CE MOMENT</h1>
+    <section class="moment">
+
+
+    </section>
     <h1>ACTUALITÉS</h1>
     <h1>TOP 10 DES JEUX DU MOIS</h1>
     <h1>DERNIÈRES SORTIES</h1>
