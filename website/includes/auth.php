@@ -5,15 +5,15 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 function is_logged_in(): bool {
-  return !empty($_SESSION['user_id']);
+    return !empty($_SESSION['user_id']);
 }
 
 function user_role(): ?string {
-  return $_SESSION['role'] ?? null; // ex: 'admin' ou 'user'
+    return $_SESSION['role'] ?? null;
 }
 
 function is_admin(): bool {
-  return user_role() === 'admin';
+    return user_role() === 'admin';
 }
 
 function require_login(string $redirect = '../authentification/login.php'): void {

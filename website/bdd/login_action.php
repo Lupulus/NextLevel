@@ -26,6 +26,7 @@ if ($user && password_verify($password, $user['mot_de_passe'])) {  // verificati
 
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_nom'] = $user['nom'];
+    $_SESSION['role']     = $user['role'] ?: 'membre';
     header('Location: ../index.php'); // Redirection vers accueil
     exit;
 } else {
