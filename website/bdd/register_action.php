@@ -64,19 +64,20 @@ try {
     }
 
     // Hasher le mot de passe
-    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+$hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-    // Insertion avec rôle par défaut = "membre"
-    $insert = $pdo->prepare("INSERT INTO utilisateur (email, prenom, nom, pseudo, password, role)
-                             VALUES (:email, :prenom, :nom, :pseudo, :password, :role)");
-    $insert->execute([
-        ":email" => $email,
-        ":prenom" => $prenom,
-        ":nom" => $nom,
-        ":pseudo" => $pseudo,
-        ":password" => $hashedPassword,
-        ":role" => "membre"
-    ]);
+$insert = $pdo->prepare("INSERT INTO users (email, prenom, nom, pseudo, password, role)
+                         VALUES (:email, :prenom, :nom, :pseudo, :password, :role)");
+
+$insert->execute([
+    ":email" => $email,
+    ":prenom" => $prenom,
+    ":nom" => $nom,
+    ":pseudo" => $pseudo,
+    ":password" => $hashedPassword,
+    ":role" => "membre" 
+]);
+
 
     // Redirection vers login avec message de succès
     header("Location: ../authentification/login.php?success=1");
