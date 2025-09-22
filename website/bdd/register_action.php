@@ -4,7 +4,7 @@ session_start();
 require_once "bdd.php"; // Connexion à PostgreSQL via PDO
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
 
@@ -48,7 +48,7 @@ if (strlen($password) < 6) {
 if (!empty($errors)) {
     $_SESSION['register_errors'] = $errors;
     $_SESSION['register_old'] = $old;
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
 
@@ -60,7 +60,7 @@ try {
     if ($check->rowCount() > 0) {
         $_SESSION['register_errors'] = ["Cet e-mail ou ce pseudo est déjà utilisé."];
         $_SESSION['register_old'] = $old;
-        header("Location: register.php");
+        header("Location: ../authentification/register.php");
         exit;
     }
 
@@ -73,19 +73,19 @@ try {
     $insert->execute([
         ":email" => $email,
         ":prenom" => $prenom,
-        ":role"=> $role
+        ":role" => $role,
         ":nom" => $nom,
         ":pseudo" => $pseudo,
         ":password" => $hashedPassword
     ]);
 
-    // Redirection avec message de succès
-    header("Location: login.php?success=1");
+    // Redirection 
+    header("Location: login.php");
     exit;
 
 } catch (PDOException $e) {
     $_SESSION['register_errors'] = ["Erreur serveur : " . htmlspecialchars($e->getMessage())];
     $_SESSION['register_old'] = $old;
-    header("Location: register.php");
+    header("Location: ../authentification/register.php");
     exit;
 }
