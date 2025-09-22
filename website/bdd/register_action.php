@@ -53,7 +53,7 @@ if (!empty($errors)) {
 
 try {
     // Vérifier si email ou pseudo existent deja
-    $check = $pdo->prepare("SELECT 1 FROM utilisateur WHERE email = :email OR pseudo = :pseudo LIMIT 1");
+    $check = $pdo->prepare("SELECT 1 FROM utilisateurs WHERE email = :email OR pseudo = :pseudo LIMIT 1");
     $check->execute([":email" => $email, ":pseudo" => $pseudo]);
 
     if ($check->rowCount() > 0) {
@@ -66,7 +66,7 @@ try {
     // Hasher le mot de passe
 $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-$insert = $pdo->prepare("INSERT INTO users (email, prenom, nom, pseudo, password, role)
+$insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, password, role)
                          VALUES (:email, :prenom, :nom, :pseudo, :password, :role)");
 
 $insert->execute([
