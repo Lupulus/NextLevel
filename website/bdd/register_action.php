@@ -2,11 +2,6 @@
 session_start();
 require_once __DIR__ . "/bdd.php"; // Connexion à PostgreSQL via PDO
 
-echo "<pre>";
-echo "DEBUG: register_action.php exécuté ✅\n";
-
-
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: ../authentification/register.php");
     exit;
@@ -29,26 +24,13 @@ $old = [
 ];
 
 // --- VALIDATIONS ---
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Adresse e-mail invalide.";
-}
-if ($password !== $confirm) {
-    $errors[] = "Les mots de passe ne correspondent pas.";
-}
-if (strlen($prenom) < 3) {
-    $errors[] = "Le prénom doit contenir au moins 3 caractères.";
-}
-if (strlen($nom) < 3) {
-    $errors[] = "Le nom doit contenir au moins 3 caractères.";
-}
-if (strlen($pseudo) < 3) {
-    $errors[] = "Le pseudo doit contenir au moins 3 caractères.";
-}
-if (strlen($password) < 6) {
-    $errors[] = "Le mot de passe doit contenir au moins 6 caractères.";
-}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Adresse e-mail invalide.";
+if ($password !== $confirm) $errors[] = "Les mots de passe ne correspondent pas.";
+if (strlen($prenom) < 3) $errors[] = "Le prénom doit contenir au moins 3 caractères.";
+if (strlen($nom) < 3) $errors[] = "Le nom doit contenir au moins 3 caractères.";
+if (strlen($pseudo) < 3) $errors[] = "Le pseudo doit contenir au moins 3 caractères.";
+if (strlen($password) < 6) $errors[] = "Le mot de passe doit contenir au moins 6 caractères.";
 
-// Si erreurs → retour au formulaire
 if (!empty($errors)) {
     $_SESSION['register_errors'] = $errors;
     $_SESSION['register_old'] = $old;
@@ -71,18 +53,17 @@ try {
     // Hasher le mot de passe
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
-    // ✅ Insertion sans rôle
-    $insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, password)
-                             VALUES (:email, :prenom, :nom, :pseudo, :password)");
+    // ✅ Insertion dans les colonnes correctes
+    $insert = $pdo->prepare("INSERT INTO utilisateurs (email, prenom, nom, pseudo, mot_de_passe, date_inscription)
+                             VALUES (:email, :prenom, :nom, :pseudo, :mot_de_passe, NOW())");
     $insert->execute([
         ":email" => $email,
         ":prenom" => $prenom,
         ":nom" => $nom,
         ":pseudo" => $pseudo,
-        ":password" => $hashedPassword
+        ":mot_de_passe" => $hashedPassword
     ]);
 
-    // Redirection vers login avec message de succès
     header("Location: ../authentification/login.php?success=1");
     exit;
 
