@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="alert error"><?php echo htmlspecialchars($message); ?></div>
     <?php endif; ?>
 
-    <form class="auth-form" method="post">
+    <form class="auth-form" method="post" action="../bdd/register_action.php">
       <label for="email">Adresse e-mail</label>
       <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
 
