@@ -1,9 +1,9 @@
 <?php
 // administration.php
 
+session_start();
 require_once __DIR__ . '/../includes/auth.php';
 require_admin('../authentification/login.php'); // si pas admin → login
-session_start();
 
 // Détection du chemin courant (ex: /actu/actu.php)
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
