@@ -54,7 +54,7 @@ if (!empty($errors)) {
 
 try {
     // Vérifier si email ou pseudo existent déjà
-    $check = $pdo->prepare("SELECT 1 FROM users WHERE email = :email OR pseudo = :pseudo LIMIT 1");
+    $check = $pdo->prepare("SELECT 1 FROM utilisateurs WHERE email = :email OR pseudo = :pseudo LIMIT 1");
     $check->execute([":email" => $email, ":pseudo" => $pseudo]);
 
     if ($check->rowCount() > 0) {
