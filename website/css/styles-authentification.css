@@ -1,0 +1,155 @@
+/* Page pleine hauteur + centrage */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main.content {
+  /* Grille 3 colonnes : [vide] [contenu] [vide] */
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 640px) 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title  title  title"
+    ".      form   ."
+    ".      muted  .";
+  gap: 10px;
+
+  /* centrage vertical global */
+  flex: 1;
+  align-items: center;     /* centre verticalement les pistes de la grille */
+  justify-items: center;   /* centre chaque item dans sa cellule */
+  text-align: center;
+  padding: 10px 16px;
+}
+
+/* Zones nommées */
+.connexion { 
+  grid-area: title; 
+  margin-bottom: 0px;
+  margin-top: -1px;
+}
+.enregistrement { 
+  grid-area: title; 
+  margin-bottom: 0px;
+  margin-top: -1px;
+}
+.auth-form { grid-area: form; }
+.muted     { 
+  grid-area: muted;
+  margin-top: 0px;
+  margin-bottom: 50%;
+}
+
+/* Card formulaire */
+.auth-form{
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Couleurs perso */
+h1 { color: #0C33C2; }
+p  { color: #0C33C2; }
+
+.auth-form label{
+  color:#0C33C2;
+  text-align:left;
+}
+.auth-form input{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #d0d6e0;        /* remplace var(--border) si non défini */
+  background:#FBBB67;
+  color:#0C33C2;
+  margin-bottom: 20px;
+}
+.auth-form input:focus{
+  outline:none;
+  border-color:#1565ff;
+  box-shadow:0 0 0 3px rgba(21,101,255,0.2);
+}
+
+.alert.error{
+  background:#ff555522;
+  color:#ff7777;
+  border:1px solid #ff7777;
+  padding:10px 12px;
+  border-radius:8px;
+  margin-bottom:16px;
+}
+.muted{ color:#6b7280; }
+
+/* Logo dans la nav */
+.brand__img{
+  height:48px; width:auto; display:block; margin: 12px auto; margin-bottom: 100px; /* centré */
+}
+
+/* Mdp oublié */
+.forgot {
+  margin-top: -35px;
+  text-align: left;   /* aligne à droite sous le champ */
+}
+
+.forgot a {
+  font-size: 0.9rem;
+  color: #0C33C2;
+  text-decoration: none;
+}
+
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+/* Bouton général */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Bouton principal customisé */
+.btn--primary {
+  background: linear-gradient(135deg, #0C33C2, #2D4FF2);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 8px rgba(12, 51, 194, 0.3);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #09238A, #1B37D1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(12, 51, 194, 0.4);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(12, 51, 194, 0.3);
+}
+
+
+/* Responsive : sur petit écran la grille devient mono-colonne */
+@media (max-width: 560px){
+  main.content{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "form"
+      "muted";
+  }
+}
