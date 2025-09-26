@@ -35,11 +35,14 @@ $recaptchaSiteKey = $config['recaptcha']['site_key'];
   <main class="container content">
     <h1 class="enregistrement">Créer un compte</h1>
 
+    <!-- Alertes centrées au-dessus du formulaire -->
     <?php if (!empty($errors)): ?>
-      <div class="alert error">
-        <?php foreach ($errors as $err): ?>
-          <p><?php echo htmlspecialchars($err); ?></p>
-        <?php endforeach; ?>
+      <div class="alert-container">
+        <div class="alert error">
+          <?php foreach ($errors as $err): ?>
+            <p><?php echo htmlspecialchars($err); ?></p>
+          <?php endforeach; ?>
+        </div>
       </div>
     <?php endif; ?>
 

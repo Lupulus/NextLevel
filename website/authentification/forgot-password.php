@@ -2,14 +2,25 @@
 session_start();
 require_once __DIR__ . '/../bdd/bdd.php';
 require_once __DIR__ . '/../includes/EmailService.php';
+require_once __DIR__ . '/../includes/Logger.php';
 
 $message = '';
 $messageType = '';
 
 // Fonction de vérification reCAPTCHA
 function verifyRecaptcha($recaptchaResponse) {
+    Logger::logRecaptcha('DEBUG', 'Début de la vérification reCAPTCHA (mot de passe oublié)', [
+        'response_length' => strlen($recaptchaResponse),
+        'remote_ip' => $_SERVER['REMOTE_ADDR']
+    ]);
+    
     $config = require __DIR__ . '/../config/email.php';
     $secretKey = $config['recaptcha']['secret_key'];
+    
+    if (empty($recaptchaResponse)) {
+        Logger::logRecaptcha('WARNING', 'Réponse reCAPTCHA vide (mot de passe oublié)');
+        return false;
+    }
     
     $url = 'https://www.google.com/recaptcha/api/siteverify';
     $data = [
@@ -17,6 +28,11 @@ function verifyRecaptcha($recaptchaResponse) {
         'response' => $recaptchaResponse,
         'remoteip' => $_SERVER['REMOTE_ADDR']
     ];
+    
+    Logger::logRecaptcha('DEBUG', 'Envoi de la requête à Google reCAPTCHA (mot de passe oublié)', [
+        'url' => $url,
+        'remote_ip' => $_SERVER['REMOTE_ADDR']
+    ]);
     
     $options = [
         'http' => [
@@ -28,23 +44,59 @@ function verifyRecaptcha($recaptchaResponse) {
     
     $context = stream_context_create($options);
     $result = file_get_contents($url, false, $context);
+    
+    if ($result === false) {
+        Logger::logRecaptcha('ERROR', 'Échec de la requête vers Google reCAPTCHA (mot de passe oublié)');
+        return false;
+    }
+    
     $resultJson = json_decode($result);
     
-    return $resultJson->success ?? false;
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        Logger::logRecaptcha('ERROR', 'Erreur de décodage JSON de la réponse Google (mot de passe oublié)', [
+            'json_error' => json_last_error_msg(),
+            'raw_response' => $result
+        ]);
+        return false;
+    }
+    
+    $success = $resultJson->success ?? false;
+    
+    if ($success) {
+        Logger::logRecaptcha('INFO', 'Vérification reCAPTCHA réussie (mot de passe oublié)', [
+            'score' => $resultJson->score ?? 'N/A',
+            'action' => $resultJson->action ?? 'N/A'
+        ]);
+    } else {
+        Logger::logRecaptcha('WARNING', 'Vérification reCAPTCHA échouée (mot de passe oublié)', [
+            'error_codes' => $resultJson->{'error-codes'} ?? [],
+            'response' => $resultJson
+        ]);
+    }
+    
+    return $success;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $recaptchaResponse = $_POST['g-recaptcha-response'] ?? '';
     
+    Logger::debug('PASSWORD_RESET', 'Début du processus de réinitialisation de mot de passe', [
+        'email' => $email,
+        'has_recaptcha_response' => !empty($recaptchaResponse)
+    ]);
+    
     // Validation
     if (empty($email)) {
+        Logger::warning('PASSWORD_RESET', 'Email vide lors de la demande de réinitialisation');
         $message = "Veuillez saisir votre adresse e-mail.";
         $messageType = 'error';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        Logger::warning('PASSWORD_RESET', 'Email invalide lors de la demande de réinitialisation', ['email' => $email]);
         $message = "Adresse e-mail invalide.";
         $messageType = 'error';
     } elseif (!verifyRecaptcha($recaptchaResponse)) {
+        Logger::logRecaptcha('ERROR', 'Validation reCAPTCHA échouée lors de la demande de réinitialisation');
         $message = "Veuillez valider le CAPTCHA.";
         $messageType = 'error';
     } else {
@@ -111,7 +163,6 @@ $recaptchaSiteKey = $config['recaptcha']['site_key'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mot de passe oublié — NextLevel</title>
     <link rel="stylesheet" href="../css/styles-authentification.css">
-    <link rel="stylesheet" href="../css/styles-email.css">
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>

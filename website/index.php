@@ -2,11 +2,12 @@
 // index.php
 session_start();
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/user_nav.php';
 
 // Détection du chemin courant (ex: /actu/actu.php)
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 
-// Flags d’onglet actif (selon l’URL)
+// Flags d'onglet actif (selon l'URL)
 $isAccueil      = $path === '/' || basename($path) === 'index.php';
 $isJeux      = str_contains($path, '/jeux/');
 $isActu      = str_contains($path, '/actu/');
@@ -45,10 +46,7 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
       </nav>
 
       <div class="nav_authentification">
-        <a class="btn btn--primary" href="authentification/login.php">
-          <img src="assets/icon-profile.png" alt="" class="icon-profile">
-          CONNEXION
-        </a>
+        <?= getUserNavigation() ?>
       </div>
     </div>
   </header>
@@ -70,5 +68,7 @@ function activeClass(bool $isActive): string { return $isActive ? ' is-active' :
       <small>© <?= date('Y'); ?> NextLevel. Tous droits réservés.</small>
     </div>
   </footer>
+
+  <script src="js/user-menu.js" defer></script>
 </body>
 </html>

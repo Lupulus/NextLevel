@@ -7,6 +7,7 @@ session_start();
 $error = '';
 
 require_once "../bdd/bdd.php";
+require_once "../includes/Logger.php";
 ?>
 
 <!DOCTYPE html>
@@ -29,8 +30,19 @@ require_once "../bdd/bdd.php";
   <main class="container content">
     <h1 class="connexion">Connexion</h1>
 
-    <?php if ($error): ?>
-      <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
+    <!-- Alertes centrées au-dessus du formulaire -->
+    <?php if ($error || !empty($_SESSION['error'])): ?>
+      <div class="alert-container">
+        <?php if ($error): ?>
+          <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
+        <?php if (!empty($_SESSION['error'])): ?>
+          <div class="alert error">
+            <?= htmlspecialchars($_SESSION['error']) ?>
+          </div>
+          <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+      </div>
     <?php endif; ?>
 
     <form class="auth-form" method="post" action="../bdd/login_action.php">
@@ -47,14 +59,12 @@ require_once "../bdd/bdd.php";
       <button class="btn btn--primary" type="submit">Se connecter</button>
     </form>
 
-    <?php if (!empty($_SESSION['error'])): ?>
-      <div class="alert error">
-        <?= htmlspecialchars($_SESSION['error']) ?>
-      </div>
-      <?php unset($_SESSION['error']); ?>
-    <?php endif; ?>
-
     <p class="muted">Pas encore de compte ? <a href="register.php">Inscrivez-vous</a></p>
   </main>
+  
+  <?php
+  // Afficher les scripts de console en buffer
+  Logger::displayConsoleScripts();
+  ?>
 </body>
 </html>

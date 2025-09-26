@@ -91,7 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $validToken) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Réinitialiser le mot de passe — NextLevel</title>
     <link rel="stylesheet" href="../css/styles-authentification.css">
-    <link rel="stylesheet" href="../css/styles-email.css">
 </head>
 <body>
     <!-- Barre de navigation -->
@@ -106,14 +105,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $validToken) {
     <main class="container content">
         <h1 class="connexion">Réinitialiser le mot de passe</h1>
 
+        <!-- Alertes centrées au-dessus du formulaire -->
         <?php if ($message): ?>
-            <div class="alert <?= $messageType ?>">
-                <?= htmlspecialchars($message) ?>
+            <div class="alert-container">
+                <div class="alert <?= $messageType ?>">
+                    <?= htmlspecialchars($message) ?>
+                </div>
             </div>
         <?php endif; ?>
 
         <?php if ($validToken && $user): ?>
-            <div style="text-align: left; color: #6b7280; margin-bottom: 20px;">
+            <div class="user-info">
                 <p>Bonjour <strong><?= htmlspecialchars($user['prenom'] . ' ' . $user['nom']) ?></strong>,</p>
                 <p>Veuillez saisir votre nouveau mot de passe ci-dessous.</p>
             </div>

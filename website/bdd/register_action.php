@@ -2,6 +2,7 @@
 session_start();
 require_once __DIR__ . "/bdd.php"; // Connexion a postgre
 require_once __DIR__ . "/../includes/EmailService.php";
+require_once __DIR__ . "/../includes/Logger.php";
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: ../authentification/register.php");
@@ -10,8 +11,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Vérification reCAPTCHA
 function verifyRecaptcha($recaptchaResponse) {
+    Logger::logRecaptcha('DEBUG', 'Début de la vérification reCAPTCHA', [
+        'response_length' => strlen($recaptchaResponse),
+        'remote_ip' => $_SERVER['REMOTE_ADDR']
+    ]);
+    
     $config = require __DIR__ . '/../config/email.php';
     $secretKey = $config['recaptcha']['secret_key'];
+    
+    if (empty($recaptchaResponse)) {
+        Logger::logRecaptcha('WARNING', 'Réponse reCAPTCHA vide');
+        return false;
+    }
     
     $url = 'https://www.google.com/recaptcha/api/siteverify';
     $data = [
@@ -19,6 +30,11 @@ function verifyRecaptcha($recaptchaResponse) {
         'response' => $recaptchaResponse,
         'remoteip' => $_SERVER['REMOTE_ADDR']
     ];
+    
+    Logger::logRecaptcha('DEBUG', 'Envoi de la requête à Google reCAPTCHA', [
+        'url' => $url,
+        'remote_ip' => $_SERVER['REMOTE_ADDR']
+    ]);
     
     $options = [
         'http' => [
@@ -30,9 +46,37 @@ function verifyRecaptcha($recaptchaResponse) {
     
     $context = stream_context_create($options);
     $result = file_get_contents($url, false, $context);
+    
+    if ($result === false) {
+        Logger::logRecaptcha('ERROR', 'Échec de la requête vers Google reCAPTCHA');
+        return false;
+    }
+    
     $resultJson = json_decode($result);
     
-    return $resultJson->success ?? false;
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        Logger::logRecaptcha('ERROR', 'Erreur de décodage JSON de la réponse Google', [
+            'json_error' => json_last_error_msg(),
+            'raw_response' => $result
+        ]);
+        return false;
+    }
+    
+    $success = $resultJson->success ?? false;
+    
+    if ($success) {
+        Logger::logRecaptcha('INFO', 'Vérification reCAPTCHA réussie', [
+            'score' => $resultJson->score ?? 'N/A',
+            'action' => $resultJson->action ?? 'N/A'
+        ]);
+    } else {
+        Logger::logRecaptcha('WARNING', 'Vérification reCAPTCHA échouée', [
+            'error_codes' => $resultJson->{'error-codes'} ?? [],
+            'response' => $resultJson
+        ]);
+    }
+    
+    return $success;
 }
 
 // Récupération et nettoyage des données
@@ -53,7 +97,14 @@ $old = [
 ];
 
 // --- VALIDATIONS ---
+Logger::debug('REGISTRATION', 'Début des validations d\'inscription', [
+    'email' => $email,
+    'pseudo' => $pseudo,
+    'has_recaptcha_response' => !empty($recaptchaResponse)
+]);
+
 if (!verifyRecaptcha($recaptchaResponse)) {
+    Logger::logRecaptcha('ERROR', 'Validation reCAPTCHA échouée lors de l\'inscription');
     $errors[] = "Veuillez valider le CAPTCHA.";
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Adresse e-mail invalide.";
@@ -108,6 +159,7 @@ try {
         $_SESSION['register_success'] = "Inscription réussie ! Vérifiez votre e-mail pour activer votre compte.";
     } else {
         $_SESSION['register_success'] = "Inscription réussie ! Cependant, l'e-mail de vérification n'a pas pu être envoyé.";
+        error_log("Erreur lors de l'envoi du mail à $email avec token $verificationToken");
     }
 
     header("Location: ../authentification/login.php");

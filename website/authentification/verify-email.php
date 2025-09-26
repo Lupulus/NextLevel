@@ -58,7 +58,6 @@ if (isset($_GET['token'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vérification d'e-mail — NextLevel</title>
     <link rel="stylesheet" href="../css/styles-authentification.css">
-    <link rel="stylesheet" href="../css/styles-email.css">
 </head>
 <body>
     <!-- Barre de navigation -->

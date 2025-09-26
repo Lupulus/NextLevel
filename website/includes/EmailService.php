@@ -8,45 +8,91 @@ use PHPMailer\PHPMailer\Exception;
 require __DIR__ . '/../libs/PHPMailer/src/Exception.php';
 require __DIR__ . '/../libs/PHPMailer/src/PHPMailer.php';
 require __DIR__ . '/../libs/PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/Logger.php';
 
 class EmailService {
     private $config;
     private $mailer;
 
     public function __construct() {
+        Logger::logEmail('DEBUG', 'Initialisation du service email');
+        
         $this->config = require __DIR__ . '/../config/email.php';
         $this->mailer = new PHPMailer(true);
         $this->setupMailer();
+        
+        Logger::logEmail('INFO', 'Service email initialisé avec succès', [
+            'smtp_host' => $this->config['smtp']['host'],
+            'smtp_port' => $this->config['smtp']['port'],
+            'from_email' => $this->config['from']['email']
+        ]);
     }
 
     private function setupMailer() {
         try {
+            Logger::logEmail('DEBUG', 'Configuration du mailer SMTP');
+            
             // Configuration du serveur SMTP
             $this->mailer->isSMTP();
-            $this->mailer->Host = $this->config['smtp']['host'];
-            $this->mailer->SMTPAuth = true;
-            $this->mailer->Username = $this->config['smtp']['username'];
-            $this->mailer->Password = $this->config['smtp']['password'];
+            $this->mailer->Host       = $this->config['smtp']['host'];
+            $this->mailer->SMTPAuth   = true;
+            $this->mailer->Username   = $this->config['smtp']['username'];
+            $this->mailer->Password   = trim($this->config['smtp']['password']); // trim pour éviter espaces accidentels
             $this->mailer->SMTPSecure = $this->config['smtp']['encryption'];
-            $this->mailer->Port = $this->config['smtp']['port'];
-            $this->mailer->CharSet = 'UTF-8';
+            $this->mailer->Port       = $this->config['smtp']['port'];
+            $this->mailer->CharSet    = 'UTF-8';
+
+            $this->mailer->SMTPOptions = [
+                'ssl' => [
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true,
+                ]
+            ];
+
+            // Debug SMTP (affiché dans error_log)
+            $this->mailer->SMTPDebug  = SMTP::DEBUG_SERVER; 
+            $this->mailer->Debugoutput = function($str, $level) {
+                error_log("SMTP[$level]: $str");
+                Logger::logEmail('DEBUG', "SMTP Debug [$level]", ['message' => $str]);
+            };
 
             // Configuration de l'expéditeur
             $this->mailer->setFrom(
                 $this->config['from']['email'], 
                 $this->config['from']['name']
             );
+            
+            Logger::logEmail('INFO', 'Configuration SMTP terminée avec succès');
+
         } catch (Exception $e) {
+            Logger::logEmail('ERROR', 'Erreur lors de la configuration PHPMailer', [
+                'error_message' => $e->getMessage(),
+                'mailer_error_info' => $this->mailer->ErrorInfo
+            ]);
             error_log("Erreur configuration PHPMailer: " . $e->getMessage());
+            error_log("PHPMailer ErrorInfo: " . $this->mailer->ErrorInfo);
         }
     }
 
+
     public function sendVerificationEmail($email, $name, $token) {
+        Logger::logEmail('DEBUG', 'Début de l\'envoi d\'email de vérification', [
+            'email' => $email,
+            'name' => $name,
+            'token_length' => strlen($token)
+        ]);
+        
         try {
             $this->mailer->clearAddresses();
             $this->mailer->addAddress($email, $name);
 
             $verificationUrl = $this->config['base_url'] . '/authentification/verify-email.php?token=' . $token;
+            
+            Logger::logEmail('DEBUG', 'URL de vérification générée', [
+                'url' => $verificationUrl,
+                'base_url' => $this->config['base_url']
+            ]);
 
             $this->mailer->isHTML(true);
             $this->mailer->Subject = 'Vérification de votre compte NextLevel';
@@ -54,19 +100,59 @@ class EmailService {
             $this->mailer->Body = $this->getVerificationEmailTemplate($name, $verificationUrl);
             $this->mailer->AltBody = "Bonjour $name,\n\nMerci de vous être inscrit sur NextLevel !\n\nPour activer votre compte, cliquez sur ce lien : $verificationUrl\n\nCe lien expire dans 24 heures.\n\nL'équipe NextLevel";
 
-            return $this->mailer->send();
+            // Active debug SMTP (affiché dans error_log)
+            $this->mailer->SMTPDebug = SMTP::DEBUG_SERVER; 
+            $this->mailer->Debugoutput = function($str, $level) {
+                error_log("SMTP[$level]: $str");
+                Logger::logEmail('DEBUG', "SMTP Debug [$level]", ['message' => $str]);
+            };
+
+            Logger::logEmail('DEBUG', 'Tentative d\'envoi de l\'email de vérification');
+            $result = $this->mailer->send();
+            
+            if ($result) {
+                Logger::logEmail('INFO', 'Email de vérification envoyé avec succès', [
+                    'email' => $email,
+                    'name' => $name
+                ]);
+            } else {
+                Logger::logEmail('ERROR', 'Échec de l\'envoi de l\'email de vérification', [
+                    'email' => $email,
+                    'mailer_error' => $this->mailer->ErrorInfo
+                ]);
+            }
+            
+            return $result;
         } catch (Exception $e) {
+            Logger::logEmail('ERROR', 'Exception lors de l\'envoi de l\'email de vérification', [
+                'email' => $email,
+                'error_message' => $e->getMessage(),
+                'mailer_error_info' => $this->mailer->ErrorInfo
+            ]);
             error_log("Erreur envoi e-mail de vérification: " . $e->getMessage());
+            error_log("PHPMailer ErrorInfo: " . $this->mailer->ErrorInfo);
             return false;
         }
     }
 
+
     public function sendPasswordResetEmail($email, $name, $token) {
+        Logger::logEmail('DEBUG', 'Début de l\'envoi d\'email de réinitialisation de mot de passe', [
+            'email' => $email,
+            'name' => $name,
+            'token_length' => strlen($token)
+        ]);
+        
         try {
             $this->mailer->clearAddresses();
             $this->mailer->addAddress($email, $name);
 
             $resetUrl = $this->config['base_url'] . '/authentification/reset-password.php?token=' . $token;
+            
+            Logger::logEmail('DEBUG', 'URL de réinitialisation générée', [
+                'url' => $resetUrl,
+                'base_url' => $this->config['base_url']
+            ]);
 
             $this->mailer->isHTML(true);
             $this->mailer->Subject = 'Réinitialisation de votre mot de passe NextLevel';
@@ -74,9 +160,30 @@ class EmailService {
             $this->mailer->Body = $this->getPasswordResetEmailTemplate($name, $resetUrl);
             $this->mailer->AltBody = "Bonjour $name,\n\nVous avez demandé la réinitialisation de votre mot de passe.\n\nPour créer un nouveau mot de passe, cliquez sur ce lien : $resetUrl\n\nCe lien expire dans 1 heure.\n\nSi vous n'avez pas demandé cette réinitialisation, ignorez cet e-mail.\n\nL'équipe NextLevel";
 
-            return $this->mailer->send();
+            Logger::logEmail('DEBUG', 'Tentative d\'envoi de l\'email de réinitialisation');
+            $result = $this->mailer->send();
+            
+            if ($result) {
+                Logger::logEmail('INFO', 'Email de réinitialisation envoyé avec succès', [
+                    'email' => $email,
+                    'name' => $name
+                ]);
+            } else {
+                Logger::logEmail('ERROR', 'Échec de l\'envoi de l\'email de réinitialisation', [
+                    'email' => $email,
+                    'mailer_error' => $this->mailer->ErrorInfo
+                ]);
+            }
+            
+            return $result;
         } catch (Exception $e) {
+            Logger::logEmail('ERROR', 'Exception lors de l\'envoi de l\'email de réinitialisation', [
+                'email' => $email,
+                'error_message' => $e->getMessage(),
+                'mailer_error_info' => $this->mailer->ErrorInfo
+            ]);
             error_log("Erreur envoi e-mail de réinitialisation: " . $e->getMessage());
+            error_log("PHPMailer ErrorInfo: " . $this->mailer->ErrorInfo);
             return false;
         }
     }

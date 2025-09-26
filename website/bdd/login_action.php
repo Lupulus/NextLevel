@@ -16,7 +16,7 @@ if (!$email || !$password) {
 }
 
 // requete prepare pour chercher l'utilisateur
-$stmt = $pdo->prepare("SELECT id, nom, email, mot_de_passe, role, email_verified FROM utilisateurs WHERE email = :email LIMIT 1");
+$stmt = $pdo->prepare("SELECT id, nom, prenom, pseudo, email, mot_de_passe, role, email_verified FROM utilisateurs WHERE email = :email LIMIT 1");
 $stmt->execute(['email' => $email]);
 $user = $stmt->fetch();
 
@@ -33,6 +33,8 @@ if ($user && password_verify($password, $user['mot_de_passe'])) {  // verificati
 
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_nom'] = $user['nom'];
+    $_SESSION['user_prenom'] = $user['prenom'];
+    $_SESSION['user_pseudo'] = $user['pseudo'];
     $_SESSION['role']     = $user['role'] ?: 'membre';
     header('Location: ../index.php'); // Redirection vers accueil
     exit;
