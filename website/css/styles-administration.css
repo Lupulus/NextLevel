@@ -1,0 +1,183 @@
+:root{
+  --orange1: #FBBB67;
+  --orange2: #E0B15E;
+  --blanc: #ffffff;
+  --bleu: #0C33C2;
+}
+
+/* Thème sombre: override des variables principales */
+html[data-theme="dark"] {
+  --blanc: #0f1216;   /* arrière-plan principal */
+  --bleu: #e5e7eb;    /* texte principal */
+  --orange1: #c7923e; /* accents plus doux */
+  --orange2: #a6782f;
+}
+
+html, body { height: 100%; }
+body{
+  margin:0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: Arial, sans-serif;
+  background: var(--blanc);
+  color: var(--bleu);
+  /* Assure un footer collé en bas quand le contenu est court */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a{ color: inherit; text-decoration: none; }
+.container{ max-width: 100%; margin: 0 auto; padding: 0 16px; }
+
+/* Styles de navbar déplacés vers css/navbar.css */
+
+/* ====== Boutons / Onglets ====== */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--blanc);
+  background: var(--blanc);
+  color: var(--bleu);
+  transition: .15s ease-in-out;
+  white-space: nowrap;
+}
+
+.btn:hover{
+  background: var(--orange1);
+  color: var(--bleu);
+  border-color: var(--orange2);
+  transform: translateY(-1px);
+}
+
+.btn--primary{
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+.btn--primary:hover{
+  background-color: var(--orange1);
+  border-color: var(--orange2);
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+/* Onglet "tab" (look plus discret que primary) */
+.btn--tab{
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+
+/* ====== État actif (onglet sélectionné) ====== */
+.btn--tab.is-active{
+  color: var(--bleu);
+  background: var(--orange1);
+  border-color: var(--orange2);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent) inset;
+}
+
+.btn--primary.is-active{
+  /* pour le bouton Connexion si l’utilisateur est sur /authentification/... */
+  outline: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* ====== Contenu ====== */
+.content{
+  padding: 28px 16px 56px;
+}
+h1{ margin: 0 0 12px; font-size: clamp(22px, 3vw, 32px); color: var(--accent); }
+p { color: var(--muted); }
+
+/* Cartes / cadres simples */
+.card{
+  background: var(--blanc);
+  border: 1px solid var(--orange2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+/* Zone admin bannière */
+.banner-admin h2{
+  margin: 0 0 6px;
+  color: var(--bleu);
+}
+.banner-form{
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+.banner-form label{
+  font-weight: 600;
+  color: var(--bleu);
+}
+.banner-form input{
+  padding: 10px 12px;
+  border: 1px solid var(--orange2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--bleu);
+}
+.banner-form input:focus{
+  outline: none;
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(12,51,194,0.15);
+}
+.banner-actions{
+  margin-top: 6px;
+}
+
+/* Styles de menu utilisateur retirés (utiliser css/navbar.css) */
+
+/* Prévisualisation */
+.banner-preview{
+  margin-top: 16px;
+}
+
+.banner-viewport {
+  width: auto;
+  margin-left: 5%;
+  margin-right: 5%;
+  aspect-ratio: 21/5;   /* fixe la hauteur */
+  border-radius: 12px;
+  overflow: hidden;       /* rogne l’image */
+  border: 1px solid var(--orange2);
+}
+
+.banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos-x, 50%) var(--pos-y, 50%);
+  transform: scale(calc(var(--zoom, 100%)));
+}
+
+
+/* Alerts */
+.alert{
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.alert.ok{
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: #1b5e20;
+}
+.alert.error{
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  color: #b71c1c;
+}
+
+/* ====== Footer (déplacé) ====== */
+/* Les styles de footer sont désormais centralisés dans css/footer.css */
+
+/* ====== Responsive ====== */
+@media (max-width: 760px){
+  .brand__img{ height: 34px; }
+  .nav_tabs{ margin-left: 8px; gap: 8px; }
+}

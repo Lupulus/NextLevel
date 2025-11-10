@@ -1,0 +1,364 @@
+/* Styles pour toutes les pages d'authentification */
+
+:root {
+  --orange1: #FBBB67;
+  --orange2: #E0B15E;
+  --blanc: #ffffff;
+  --bleu: #0C33C2;
+  /* Couleurs secondaires essentielles */
+  --vert: #28a745;
+  --rouge: #dc3545;
+  --vert-clair: #4CAF50;
+  --rouge-clair: #f44336;
+}
+
+/* Thème sombre: override des variables principales */
+html[data-theme="dark"] {
+  --blanc: #0f1216;   /* arrière-plan principal */
+  --bleu: #e5e7eb;    /* texte principal */
+  --orange1: #c7923e; /* accents plus doux */
+  --orange2: #a6782f;
+}
+
+/* Page pleine hauteur + centrage */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main.content {
+  /* Grille 4 colonnes : [vide] [contenu] [vide] */
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 640px) 1fr;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "title  title  title"
+    ".      alerts ."
+    ".      form   ."
+    ".      muted  .";
+  gap: 10px;
+
+  /* centrage vertical global */
+  flex: 1;
+  align-items: center;     /* centre verticalement les pistes de la grille */
+  justify-items: center;   /* centre chaque item dans sa cellule */
+  text-align: center;
+  padding: 10px 16px;
+}
+
+/* Zones nommées */
+.connexion { 
+  grid-area: title; 
+  margin-bottom: 0px;
+  margin-top: -1px;
+}
+.enregistrement { 
+  grid-area: title; 
+  margin-bottom: 0px;
+  margin-top: -1px;
+}
+.alert-container { 
+  grid-area: alerts;
+  width: 100%;
+  max-width: 420px;
+}
+.auth-form { grid-area: form; }
+.muted     { 
+  grid-area: muted;
+  margin-top: 0px;
+  margin-bottom: 50%;
+}
+
+/* Card formulaire */
+.auth-form{
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  background: var(--blanc);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Styles pour les formulaires d'authentification email */
+.auth-form p {
+  text-align: left;
+  color: var(--bleu);
+  margin-bottom: 20px;
+}
+
+.auth-form label{
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--bleu);
+  text-align:left;
+}
+
+.auth-form input,
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--orange2);
+  background: var(--orange1);
+  color: var(--bleu);
+  font-size: 16px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.auth-form input:focus,
+.auth-form input[type="email"]:focus,
+.auth-form input[type="password"]:focus {
+  outline: none;
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(21,101,255,0.2);
+}
+
+.auth-form .g-recaptcha {
+  margin: 20px 0;
+}
+
+/* Couleurs personnalisées */
+h1 { color: var(--bleu); }
+p  { color: var(--bleu); }
+
+/* Styles pour les messages d'alerte */
+.alert {
+  justify-content: center;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.alert.error{
+  background: var(--rouge-alert-bg);
+  color: var(--rouge-alert-text);
+  border: 1px solid var(--rouge-alert-border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.alert.success{
+  background: var(--vert-alert-bg);
+  color: var(--vert-alert-text);
+  border: 1px solid var(--vert-alert-border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+/* Styles pour les liens de navigation */
+.muted { 
+  color: var(--gris-clair);
+  text-align: center;
+  margin-top: 20px;
+}
+
+.muted a {
+  color: var(--bleu);
+  text-decoration: none;
+}
+
+.muted a:hover {
+  text-decoration: underline;
+}
+
+/* Logo dans la nav déplacé (utiliser css/navbar.css) */
+
+/* Mdp oublié */
+.forgot {
+  margin-top: -35px;
+  text-align: left;   /* aligne à droite sous le champ */
+}
+
+.forgot a {
+  font-size: 0.9rem;
+  color: var(--bleu);
+  text-decoration: none;
+}
+
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+/* Bouton général */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Bouton principal customisé */
+.btn--primary {
+  background: var(--bleu);
+  color: var(--blanc);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn--primary:hover {
+  background: var(--orange1);
+  color: var(--bleu);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(12, 51, 194, 0.3);
+}
+
+/* Styles spécifiques pour les boutons dans les formulaires d'authentification */
+.auth-form .btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--bleu);
+  color: var(--blanc);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-form .btn:hover {
+  background: var(--orange1);
+  color: var(--bleu);
+}
+
+.auth-form .btn--primary {
+  background: var(--bleu);
+}
+
+.auth-form .btn--primary:hover {
+  background: var(--orange1);
+  color: var(--bleu);
+}
+
+
+/* Styles pour la page de vérification d'email */
+.verification-result {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: var(--blanc);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  grid-area: form; /* Utilise la grille du layout principal */
+}
+
+.verification-result.success {
+  border-left: 4px solid var(--vert-clair);
+  background-color: var(--blanc);
+}
+
+.verification-result.error {
+  border-left: 4px solid var(--rouge-clair);
+  background-color: var(--blanc);
+}
+
+.verification-result.success h2 {
+  color: var(--vert-clair);
+}
+
+.verification-result.error h2 {
+  color: var(--rouge-clair);
+}
+
+.verification-result .icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.verification-result.success .icon {
+  color: var(--vert-clair);
+}
+
+.verification-result.error .icon {
+  color: var(--rouge-clair);
+}
+
+.verification-result .btn-container {
+  margin-top: 30px;
+}
+
+.verification-result .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--bleu);
+  color: var(--blanc);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  margin: 5px;
+}
+
+.verification-result .btn:hover {
+  background: var(--bleu-fonce);
+}
+
+/* Styles pour les informations utilisateur */
+.user-info {
+  text-align: center;
+  color: var(--gris-clair);
+  margin-bottom: 20px;
+  grid-area: alerts; /* Utilise la zone des alertes dans la grille */
+  max-width: 420px;
+  width: 100%;
+}
+
+.user-info p {
+  margin: 5px 0;
+}
+
+.user-info strong {
+  color: var(--gris-fonce);
+}
+
+/* Responsive : sur petit écran la grille devient mono-colonne */
+@media (max-width: 560px){
+  main.content{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "alerts"
+      "form"
+      "muted";
+  }
+}
+
+/* Responsive design pour les éléments spécifiques */
+@media (max-width: 768px) {
+  .verification-result {
+    margin: 20px;
+    padding: 20px;
+  }
+  
+  .auth-form {
+    margin: 0 20px;
+  }
+}

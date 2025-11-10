@@ -1,0 +1,346 @@
+:root{
+  --orange1: #FBBB67;
+  --orange2: #E0B15E;
+  --blanc: #ffffff;
+  --bleu: #0C33C2;
+}
+
+/* Thème sombre: override des variables principales */
+html[data-theme="dark"] {
+  --blanc: #0f1216;   /* arrière-plan principal */
+  --bleu: #e5e7eb;    /* texte principal */
+  --orange1: #c7923e; /* accents plus doux */
+  --orange2: #a6782f;
+}
+
+html, body { height: 100%; }
+body{
+  margin:0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: Arial, sans-serif;
+  background: var(--blanc);
+  color: var(--bleu);
+  /* Assure un footer collé en bas quand le contenu est court */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a{ color: inherit; text-decoration: none; }
+.container{ max-width: 100%; margin: 0; padding: 0 16px; }
+
+/* Styles de navbar déplacés vers css/navbar.css */
+
+/* Styles de boutons de navbar retirés (utiliser css/navbar.css) */
+
+.card{
+  background: var(--blanc);
+  border: 1px solid var(--orange2);
+  border-radius: 50px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.banner-viewport {
+  width: auto;
+  margin-left: 5%;
+  margin-right: 5%;
+  aspect-ratio: 21/5;   /* fixe la hauteur */
+  border-radius: 50px;
+  overflow: hidden;       /* rogne l’image */
+  border: 1px solid var(--orange2);
+}
+
+.banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos-x, 50%) var(--pos-y, 50%);
+  transform: scale(calc(var(--zoom, 100%)));
+}
+
+/* ====== Contenu ====== */
+.content{
+  padding: 28px 16px 56px;
+  /* Permet d’occuper l’espace disponible et pousser le footer en bas */
+  flex: 1;
+}
+h1{ 
+  margin: 2.5% 5% 12px;
+  color: var(--bleu); 
+}
+p { color: var(--muted); }
+
+/* Styles de menu utilisateur retirés (utiliser css/navbar.css) */
+
+/* ================================= */
+/*      SECTION : EN CE MOMENT       */
+/* ================================= */
+
+.moment-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 colonnes */
+  grid-template-rows: repeat(2, 500px); /* 2 lignes de hauteur fixe */
+  gap: 16px;
+  margin: 20px 5% 140px 5%;
+}
+
+.moment-card {
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform .2s ease-in-out;
+}
+
+.moment-card:hover {
+  transform: scale(1.03);
+  cursor: pointer;
+}
+
+/* ================================= */
+/*       SECTION : ACTUALITES        */
+/* ================================= */
+/* Container global de la section Actualités (inclut les vagues décoratives) */
+.actu-section {
+  position: relative;
+  margin: 24px 0 140px;
+  /* Full-bleed: étend la section sur toute la largeur de la fenêtre */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* Vagues décoratives en haut/bas de la section */
+.actu-bg {
+  position: absolute;
+  left: 0; right: 0;
+  height: 220%;
+  background-image: url('../assets/wave-background1.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: -10;
+  scale: 0.7;
+}
+.actu-bg--top { top: -435px; transform: rotate(195deg); }
+.actu-bg--bottom { bottom: -530px; transform: rotate(30deg); left: 150px; }
+
+/* Carousel Actualités */
+.actu-carousel {
+  position: relative;
+  z-index: 1; /* au-dessus des vagues */
+  /* Pleine largeur collée aux bords de l'écran */
+  width: 100vw;
+  margin: 0;
+  /* Hauteur dynamique selon la largeur du viewport, avec bornes */
+  height: clamp(260px, 32vw, 520px);
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--orange2);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.actu-track {
+  display: flex;
+  height: 100%;
+  transition: transform .45s ease;
+  will-change: transform;
+}
+
+.actu-slide {
+  flex: 0 0 100vw; /* chaque slide occupe toute la largeur du viewport */
+  height: 100%;
+  position: relative;
+}
+
+.actu-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* prend toute la largeur/hauteur du carousel */
+}
+
+/* Titre + texte en bas à gauche (à droite de la flèche gauche) */
+.actu-overlay {
+  position: absolute;
+  left: 64px; /* espace pour la flèche gauche */
+  bottom: 16px;
+  max-width: min(580px, 60%);
+  /* Fade-in/out élégant pour le titre/texte */
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .35s ease, transform .35s ease;
+  will-change: opacity, transform;
+  background-color: #0c33c25e;
+  color: var(--blanc);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--orange2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.actu-overlay.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.actu-title {
+  margin: 0 0 6px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.actu-excerpt {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Flèches de navigation */
+.actu-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--orange2);
+  background: var(--orange1);
+  color: var(--bleu);
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: 22px; line-height: 1;
+  cursor: pointer;
+  transition: .15s ease-in-out;
+  z-index: 2;
+}
+.actu-arrow:hover { filter: brightness(0.95); transform: translateY(-50%) scale(1.05); }
+.actu-arrow.left { left: 12px; }
+.actu-arrow.right { right: 12px; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .actu-carousel { height: 320px; }
+  .actu-overlay { max-width: 66%; left: 56px; }
+}
+
+@media (max-width: 760px) {
+  .actu-carousel { height: 260px; }
+  .actu-arrow { width: 34px; height: 34px; font-size: 20px; }
+  .actu-overlay { left: 52px; right: 16px; max-width: unset; }
+  .actu-title { font-size: 1.05rem; }
+  .actu-excerpt { font-size: 0.9rem; }
+}
+
+/* ================================= */
+/* SECTION : TOP 10 DES JEUX DU MOIS */
+/* ================================= */
+
+.top10-section {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 16px 0;
+  margin-bottom: 140px;
+}
+
+.top10-carousel {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  --cards-per-view: 5;
+  border-left: 1px solid var(--orange2);
+  border-right: 1px solid var(--orange2);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.top10-track {
+  display: flex;
+  gap: 12px;
+  transition: transform 0.45s ease;
+  will-change: transform;
+  padding: 0 48px; /* espace pour les flèches */
+}
+
+.top10-card {
+  position: relative;
+  flex: 0 0 calc(100% / var(--cards-per-view));
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--orange2);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--blanc);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.top10-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rank-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--orange1);
+  color: var(--bleu);
+  border: 1px solid var(--orange2);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top10-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--orange2);
+  background: var(--blanc);
+  color: var(--bleu);
+  font-size: 22px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 10;
+}
+
+.top10-arrow.left { left: 8px; }
+.top10-arrow.right { right: 8px; }
+
+@media (max-width: 1200px) {
+  .top10-carousel { --cards-per-view: 4; }
+}
+
+@media (max-width: 960px) {
+  .top10-carousel { --cards-per-view: 3; }
+}
+
+@media (max-width: 560px) {
+  .top10-carousel { --cards-per-view: 2; }
+}
+
+/* ================================= */
+/*     SECTION : DERNIERES SORTIES   */
+/* ================================= */
+
+/* ====== Footer (déplacé) ====== */
+/* Les styles de footer sont désormais centralisés dans css/footer.css */
+
+/* ====== Responsive ====== */
+@media (max-width: 760px){
+  .brand__img{ height: 34px; }
+  .nav_tabs{ margin-left: 8px; gap: 8px; }
+}

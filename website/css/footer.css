@@ -1,0 +1,67 @@
+/* footer.css — Styles communs pour le pied de page NextLevel */
+
+/* Le footer s’appuie sur les variables : --blanc, --bleu, --orange1, --orange2
+   déjà définies dans les feuilles de style des pages. */
+
+.site-footer {
+  background: var(--blanc);
+  border-top: 1px solid var(--orange2);
+  color: var(--bleu);
+  width: 100%;
+  margin: 0; /* aucune marge pour éviter les bandes blanches sur les côtés ou en bas */
+}
+
+.footer-container { /* pas de marge supplémentaire */ }
+
+/* Bande copyright */
+.footer-bottom {
+  /* la bordure est déjà sur .site-footer, éviter le double trait */
+  padding: 14px 0;
+}
+.footer-bottom { text-align: center; }
+.footer-bottom small { color: var(--bleu); }
+
+/* Bloc liens sous la bande copyright */
+.footer-links {
+  padding: 14px 0 18px;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* deux colonnes + séparateur */
+  gap: 14px;
+  align-items: stretch;
+}
+
+.links-col {
+  display: grid;
+  grid-template-rows: auto auto; /* 2 lignes */
+  gap: 8px;
+}
+
+.links-separator {
+  width: 1px;
+  background: var(--orange2);
+}
+
+.footer-links a {
+  color: var(--bleu);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 2px 0; /* pas de background sur les liens */
+  transition: color .15s ease-in-out, text-decoration-color .15s ease-in-out;
+}
+
+.footer-links a:hover {
+  background: none; /* explicitement aucun background */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .links-grid {
+    grid-template-columns: 1fr; /* colonnes empilées */
+  }
+  .links-separator { display: none; }
+}
