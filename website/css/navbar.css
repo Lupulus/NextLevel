@@ -1,0 +1,191 @@
+/* navbar.css — Styles communs pour la barre de navigation et le menu utilisateur */
+
+/* Container principal de la nav */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--blanc);
+}
+
+.nav_global {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 0 16px;
+}
+
+/* Marque / logo */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand__img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* Onglets de navigation */
+.nav_tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+/* Boutons utilisés dans la navbar (scopés sous .nav) */
+.nav .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--blanc);
+  background: var(--blanc);
+  color: var(--bleu);
+  transition: .15s ease-in-out;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav .btn:hover {
+  background: var(--orange1);
+  color: var(--bleu);
+  border-color: var(--orange2);
+  transform: translateY(-1px);
+}
+
+.nav .btn--primary {
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+
+.nav .btn--primary:hover {
+  background-color: var(--orange1);
+  border-color: var(--orange2);
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.nav .btn--primary.is-active {
+  outline: 2px solid color-mix(in oklab, var(--bleu) 40%, transparent);
+  outline-offset: 2px;
+}
+
+.nav .btn--tab {
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+
+.nav .btn--tab.is-active {
+  color: var(--bleu);
+  background: var(--orange1);
+  border-color: var(--orange2);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--bleu) 20%, transparent) inset;
+}
+
+/* Icône utilisateur/profil (petite icône dans les boutons) */
+.icon-profile {
+  height: 20px;
+  width: 20px;
+  margin-right: 8px;
+  display: inline-block;
+  filter: brightness(0) saturate(100%) invert(16%) sepia(93%) saturate(2742%) hue-rotate(222deg) brightness(89%) contrast(97%);
+}
+
+/* Zone d’authentification et menu utilisateur */
+.nav_authentification { position: relative; }
+
+.user-menu { position: relative; }
+
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--orange1);
+  color: var(--bleu);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: .15s ease-in-out;
+}
+
+.user-button:hover { background: var(--orange2); }
+
+.dropdown-arrow { transition: transform 0.3s ease; }
+.dropdown-arrow.rotated { transform: rotate(180deg); }
+
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--blanc);
+  border-radius: 10px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: .15s ease-in-out;
+  z-index: 1001;
+}
+
+.user-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--bleu);
+  text-decoration: none;
+  transition: .15s ease-in-out;
+  border-bottom: 1px solid var(--orange2);
+}
+
+.dropdown-item:last-child { border-bottom: none; }
+
+.dropdown-item:hover {
+  background: var(--blanc);
+  color: var(--bleu);
+}
+
+.dropdown-item.role-display {
+  background: var(--orange1);
+  color: var(--bleu);
+  font-size: 0.85rem;
+  cursor: default;
+}
+
+.dropdown-item.role-display:hover {
+  background: var(--orange1);
+  color: var(--bleu);
+}
+
+.dropdown-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive navbar */
+@media (max-width: 760px) {
+  .brand__img { height: 34px; }
+  .nav_tabs { margin-left: 8px; gap: 8px; }
+}

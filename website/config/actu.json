@@ -1,0 +1,29 @@
+{
+    "actus": [
+        {
+            "image_url": "https://xboxwire.thesourcemediaassets.com/sites/5/Cities-Skylines-II-Hero-423fbac42d37cbf712b4.jpg",
+            "pos_x": 50,
+            "pos_y": 25,
+            "zoom": 100,
+            "title": "Changement de studio pour Cities Skylines II",
+            "excerpt": "Colossal Order abandonne le d\u00e9veloppement de Cities Skylines II et passe le flambeau au studio \"Iceflake Studios\""
+        },
+        {
+            "image_url": "",
+            "pos_x": 50,
+            "pos_y": 50,
+            "zoom": 100,
+            "title": "",
+            "excerpt": ""
+        },
+        {
+            "image_url": "",
+            "pos_x": 50,
+            "pos_y": 50,
+            "zoom": 100,
+            "title": "",
+            "excerpt": ""
+        }
+    ],
+    "updated_at": "2025-12-08T17:41:20+00:00"
+}

@@ -1,0 +1,403 @@
+:root{
+  --orange1: #FBBB67;
+  --orange2: #E0B15E;
+  --blanc: #ffffff;
+  --bleu: #0C33C2;
+}
+
+/* Thème sombre: override des variables principales */
+html[data-theme="dark"] {
+  --blanc: #0f1216;   /* arrière-plan principal */
+  --bleu: #e5e7eb;    /* texte principal */
+  --orange1: #c7923e; /* accents plus doux */
+  --orange2: #a6782f;
+}
+
+html, body { height: 100%; }
+body{
+  margin:0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: Arial, sans-serif;
+  background: var(--blanc);
+  color: var(--bleu);
+  /* Assure un footer collé en bas quand le contenu est court */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a{ color: inherit; text-decoration: none; }
+.container{ max-width: 100%; margin: 0 auto; padding: 0 16px; }
+
+/* Styles de navbar déplacés vers css/navbar.css */
+
+/* ====== Boutons / Onglets ====== */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--blanc);
+  background: var(--blanc);
+  color: var(--bleu);
+  transition: .15s ease-in-out;
+  white-space: nowrap;
+}
+
+.btn:hover{
+  background: var(--orange1);
+  color: var(--bleu);
+  border-color: var(--orange2);
+  transform: translateY(-1px);
+}
+
+.btn--primary{
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+.btn--primary:hover{
+  background-color: var(--orange1);
+  border-color: var(--orange2);
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+/* Onglet "tab" (look plus discret que primary) */
+.btn--tab{
+  background: var(--blanc);
+  color: var(--bleu);
+  border-color: var(--blanc);
+}
+
+/* ====== État actif (onglet sélectionné) ====== */
+.btn--tab.is-active{
+  color: var(--bleu);
+  background: var(--orange1);
+  border-color: var(--orange2);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent) inset;
+}
+
+.btn--primary.is-active{
+  /* pour le bouton Connexion si l’utilisateur est sur /authentification/... */
+  outline: 2px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* ====== Contenu ====== */
+.content{
+  padding: 28px 16px 56px;
+}
+h1{ margin: 0 0 12px; font-size: clamp(22px, 3vw, 32px); color: var(--accent); }
+p { color: var(--muted); }
+
+/* Cartes / cadres simples */
+.card{
+  background: var(--blanc);
+  border: 1px solid var(--orange2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+/* Zone admin bannière */
+.banner-admin h2{
+  margin: 0 0 6px;
+  color: var(--bleu);
+}
+.banner-form{
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+.banner-form label{
+  font-weight: 600;
+  color: var(--bleu);
+}
+.banner-form input{
+  padding: 10px 12px;
+  border: 1px solid var(--orange2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--bleu);
+}
+.banner-form input:focus{
+  outline: none;
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(12,51,194,0.15);
+}
+.banner-actions{
+  margin-top: 6px;
+}
+
+/* Styles de menu utilisateur retirés (utiliser css/navbar.css) */
+
+/* Prévisualisation */
+.banner-preview{
+  margin-top: 16px;
+}
+
+.banner-viewport {
+  width: auto;
+  margin-left: 5%;
+  margin-right: 5%;
+  aspect-ratio: 21/5;   /* fixe la hauteur */
+  border-radius: 12px;
+  overflow: hidden;       /* rogne l’image */
+  border: 1px solid var(--orange2);
+}
+
+.banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos-x, 50%) var(--pos-y, 50%);
+  transform: scale(calc(var(--zoom, 100%)));
+}
+
+
+/* Alerts */
+.alert{
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.alert.ok{
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: #1b5e20;
+}
+.alert.error{
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  color: #b71c1c;
+}
+
+/* ====== Footer (déplacé) ====== */
+/* Les styles de footer sont désormais centralisés dans css/footer.css */
+
+/* ====== Responsive ====== */
+@media (max-width: 760px){
+  .brand__img{ height: 34px; }
+  .nav_tabs{ margin-left: 8px; gap: 8px; }
+}
+
+/* Variables complémentaires pour la charte et effets */
+:root{
+  --muted: #4b5f9b;
+  --accent: var(--bleu);
+  --border-radius: 12px;
+  --shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* ============================= */
+/*   SECTION : APPROBATION JEU   */
+/* ============================= */
+.game-approval h2{
+  margin: 0 0 6px;
+  color: var(--bleu);
+}
+.game-approval .subtitle{
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.tip-approval .subtitle{
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.game-carousel{
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+.game-track{
+  display: flex;
+  gap: 12px;
+  padding: 0 48px; /* espace pour les flèches */
+  transition: transform .45s ease;
+  will-change: transform;
+}
+
+.game-card{
+  position: relative;
+  flex: 0 0 clamp(180px, 18vw, 260px);
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--orange2);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: var(--blanc);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+}
+.game-thumb{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-title{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 8px 10px;
+  background: color-mix(in oklab, var(--orange1) 65%, transparent);
+  border-top: 1px solid var(--orange2);
+  color: var(--bleu);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.status-badges{
+  position: absolute;
+  top: 8px; right: 8px;
+  display: inline-flex; gap: 6px;
+}
+.status-badge{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--orange2);
+  background: var(--orange1);
+  color: var(--bleu);
+  font-size: 14px; line-height: 1;
+}
+.status-badge.active{
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 25%, transparent) inset;
+}
+
+.game-arrow{
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--orange2);
+  background: var(--blanc);
+  color: var(--bleu);
+  font-weight: bold; font-size: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; z-index: 10;
+}
+.game-arrow.left{ left: 8px; }
+.game-arrow.right{ right: 8px; }
+.game-arrow:hover{ background: var(--orange1); }
+
+.game-progress{
+  height: 4px;
+  background: color-mix(in oklab, var(--orange1) 50%, transparent);
+  border-top: 1px solid var(--orange2);
+}
+.game-progress-bar{
+  height: 4px;
+  background: var(--bleu);
+  width: 0%;
+  transition: width .25s ease;
+}
+
+/* ============================= */
+/*            MODAL              */
+/* ============================= */
+.modal-overlay{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+}
+.modal{
+  position: fixed; z-index: 1000;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(860px, 92vw);
+  background: var(--blanc);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+.modal-header{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--orange2);
+}
+.modal-header h3{ font-size: 1.25rem; color: var(--bleu); margin: 0; }
+.modal-close{ border: none; background: transparent; color: var(--bleu); font-size: 1.5rem; cursor: pointer; }
+.modal-close:hover{ color: var(--orange1); }
+.modal-body{ padding: 1.25rem; }
+.modal-body .grid2{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.modal-body label{ font-weight: 600; color: var(--bleu); }
+.modal-body input, .modal-body select, .modal-body textarea{
+  width: 90%; padding: 0.7rem 0.85rem;
+  border: 1px solid var(--orange2); border-radius: var(--border-radius);
+  background: var(--blanc); color: var(--bleu);
+}
+.modal-actions{ display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0 1.25rem 1.25rem; }
+
+@media (max-width: 760px){
+  .game-track{ padding: 0 40px; }
+  .modal-body .grid2{ grid-template-columns: 1fr; }
+}
+
+/* --- Raccourcis Administration (boutons flottants) --- */
+.shortcut-toggle {
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #ffffff;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  cursor: pointer;
+  z-index: 1000;
+}
+.shortcut-toggle:hover { background: #f6f6f6; }
+
+.shortcut-panel {
+  position: fixed;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  padding: 8px;
+  display: none;
+  z-index: 1000;
+  min-width: 220px;
+}
+.shortcut-panel.is-open { display: block; }
+.shortcut-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+}
+.shortcut-link:hover { background: #f2f2f2; }
+
+.scroll-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #ffffff;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  cursor: pointer;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.scroll-top-btn:hover { background: #f6f6f6; }
+
+/* Espacements basiques pour les nouvelles sections */
+.user-admin, .moment-admin, .actualites-admin, .top10-admin { margin-top: 24px; }

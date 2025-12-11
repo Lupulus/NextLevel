@@ -1,0 +1,542 @@
+/* styles-profile.css */
+
+/* Variables CSS */
+:root {
+    /* Couleurs principales */
+    --orange1: #FBBB67;
+    --orange2: #E0B15E;
+    --blanc: #ffffff;
+    --bleu: #0C33C2;
+    /* Couleurs essentielles pour les alertes */
+    --vert: #28a745;
+    --rouge: #dc3545;
+    --vert-clair: #d4edda;
+    --rouge-clair: #f8d7da;
+    /* Propriétés utilitaires */
+    --border-radius: 8px;
+    --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Thème sombre: override des variables principales */
+html[data-theme="dark"] {
+    --blanc: #0f1216;   /* arrière-plan principal */
+    --bleu: #e5e7eb;    /* texte principal */
+    --orange1: #c7923e; /* accents plus doux */
+    --orange2: #a6782f;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--bleu);
+    background-color: var(--blanc);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Styles de navigation déplacés vers css/navbar.css */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn--tab {
+    background: transparent;
+    color: var(--bleu);
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+}
+
+.btn--tab:hover,
+.btn--tab.is-active {
+    color: var(--bleu);
+    border-bottom-color: var(--bleu);
+}
+
+.btn--primary {
+    background: var(--orange1);
+    color: var(--bleu);
+}
+
+.btn--primary:hover {
+    background: var(--orange2);
+}
+
+.btn--secondary {
+    background: var(--orange1);
+    color: var(--bleu);
+}
+
+.btn--secondary:hover {
+    background: var(--orange2);
+}
+
+.btn--danger {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+.btn--danger:hover {
+    background: #c82333;
+}
+
+/* Styles de menu utilisateur déplacés vers css/navbar.css */
+
+/* Contenu principal */
+.content {
+    flex: 1;
+    padding: 2rem 20px;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.profile-header h1 {
+    font-size: 2.5rem;
+    color: var(--bleu);
+    margin-bottom: 0.5rem;
+}
+
+.profile-subtitle {
+    font-size: 1.1rem;
+    color: var(--bleu);
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    position: relative;
+}
+
+/* Force le formulaire interne à se comporter en grille 2 colonnes */
+.profile-form.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Le formulaire doit s'étendre sur les deux colonnes du conteneur parent */
+.profile-content.two-columns > .profile-form {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+/* Placement explicite des cartes dans les colonnes gauche/droite du formulaire */
+.profile-form.profile-grid .info-card { grid-column: 1; }
+.profile-form.profile-grid .password-card { grid-column: 2; }
+
+/* Les actions du formulaire s’étendent sur toute la largeur (2 colonnes) */
+.profile-form .form-actions {
+    grid-column: 1 / -1;
+}
+
+/* Séparateur vertical central entre les deux colonnes */
+.profile-content.two-columns::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 25%;
+    width: 1px;
+    background: var(--orange2);
+    transform: translateX(-50%);
+}
+
+.profile-card {
+    background: var(--blanc);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+/* Sidebar profil */
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-info {
+    padding: 2rem;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--orange1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    color: var(--bleu);
+    font-weight: bold;
+}
+
+.profile-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--bleu);
+    margin-bottom: 0.25rem;
+}
+
+.profile-role {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--orange1);
+    color: var(--bleu);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.profile-role.admin {
+    background: var(--rouge);
+}
+/* Nouveau: badge de rôle utilisé dans profile.php */
+.role-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--orange1);
+    color: var(--bleu);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+.role-badge.admin { background: var(--rouge); color: var(--blanc); }
+
+/* Grille d’informations du compte */
+.info-grid { display: none; }
+.info-list { display: grid; gap: 0.5rem; }
+.info-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--orange2);
+}
+.info-row:last-child { border-bottom: none; }
+.info-row label { font-weight: 600; color: var(--bleu); }
+.info-value { color: var(--bleu); }
+.edit-input.is-hidden { display: none; }
+.edit-input:not(.is-hidden) {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--orange2);
+    border-radius: var(--border-radius);
+    background: var(--blanc);
+    color: var(--bleu);
+}
+.edit-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--orange2);
+    background: var(--orange1);
+    color: var(--bleu);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.edit-btn:hover { background: var(--orange2); }
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--orange2);
+    font-size: 0.9rem;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--bleu);
+}
+
+.stat-value {
+    font-weight: 500;
+    color: var(--bleu);
+}
+
+/* Formulaires */
+.form-section {
+    padding: 2rem;
+}
+
+.form-section h2 {
+    font-size: 1.5rem;
+    color: var(--bleu);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--bleu);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--bleu);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--orange2);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--orange1);
+    color: var(--bleu);
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(12, 51, 194, 0.1);
+}
+
+.form-input:invalid {
+    border-color: var(--rouge);
+}
+
+/* Styles cohérents avec la page Publications pour le formulaire de profil */
+.profile-form input[type="text"],
+.profile-form input[type="email"],
+.profile-form input[type="password"],
+.profile-form input[type="tel"],
+.profile-form select,
+.profile-form textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--orange2);
+    border-radius: var(--border-radius);
+    background: var(--blanc);
+    color: var(--bleu);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+.profile-form input::placeholder,
+.profile-form textarea::placeholder { color: color-mix(in oklab, var(--bleu) 60%, transparent); }
+.profile-form input:focus,
+.profile-form select:focus,
+.profile-form textarea:focus {
+    outline: none;
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(12, 51, 194, 0.12);
+}
+.profile-form input:invalid { border-color: var(--rouge); }
+.form-group { margin-bottom: 1rem; }
+
+/* En-tête de la carte formulaire (style proche des publications) */
+.form-card h2 {
+    font-size: 1.5rem;
+    color: var(--bleu);
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--orange2);
+    margin: 0;
+}
+
+/* Séparateur de section mot de passe */
+.form-divider h3 {
+    font-size: 1.1rem;
+    color: var(--bleu);
+    margin: 1.5rem 0 1rem;
+    border-top: 1px solid var(--orange2);
+    padding-top: 1rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+/* Messages d'alerte */
+.alert {
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: var(--vert);
+    color: var(--blanc);
+}
+
+.alert-error {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+}
+
+/* Harmonisation avec les pages d’authentification (syntaxe .alert.success/.error) */
+.alert.success {
+    background: var(--vert);
+    color: var(--blanc);
+    border-color: color-mix(in oklab, var(--vert) 80%, transparent);
+}
+.alert.error {
+    background: var(--rouge);
+    color: var(--blanc);
+    border-color: color-mix(in oklab, var(--rouge) 80%, transparent);
+}
+
+/* Section mot de passe */
+.password-section {
+    border-top: 1px solid var(--orange2);
+    margin-top: 2rem;
+    padding-top: 2rem;
+}
+
+.password-section h3 {
+    color: var(--bleu);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.password-help {
+    font-size: 0.9rem;
+    color: var(--bleu);
+    margin-bottom: 1rem;
+}
+
+/* Footer (déplacé) */
+/* Les styles de footer sont désormais centralisés dans css/footer.css */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav_global {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 20px;
+    }
+
+    .nav_tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .profile-sidebar {
+        order: -1;
+    }
+
+    .profile-header h1 {
+        font-size: 2rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .user-dropdown {
+        right: auto;
+        left: 0;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 1.5rem 15px;
+    }
+
+    .profile-header {
+        margin-bottom: 2rem;
+    }
+
+    .profile-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .form-section {
+        padding: 1.5rem;
+    }
+
+    .profile-info {
+        padding: 1.5rem;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,217 @@
+[2025-12-08 12:43:57] [DEBUG] [REGISTRATION] Début des validations d'inscription | Context: {"email":"ailo.volle@gmail.com","pseudo":"Lup","has_recaptcha_response":true}
+[2025-12-08 12:43:57] [DEBUG] [RECAPTCHA] Début de la vérification reCAPTCHA | Context: {"response_length":1764,"remote_ip":"127.0.0.1"}
+[2025-12-08 12:43:57] [DEBUG] [RECAPTCHA] Envoi de la requête à Google reCAPTCHA | Context: {"url":"https:\/\/www.google.com\/recaptcha\/api\/siteverify","remote_ip":"127.0.0.1"}
+[2025-12-08 12:43:57] [INFO] [RECAPTCHA] Vérification reCAPTCHA réussie | Context: {"score":"N\/A","action":"N\/A"}
+[2025-12-08 12:44:11] [DEBUG] [REGISTRATION] Début des validations d'inscription | Context: {"email":"ailo.volle@gmail.com","pseudo":"Lupulus","has_recaptcha_response":true}
+[2025-12-08 12:44:11] [DEBUG] [RECAPTCHA] Début de la vérification reCAPTCHA | Context: {"response_length":1764,"remote_ip":"127.0.0.1"}
+[2025-12-08 12:44:11] [DEBUG] [RECAPTCHA] Envoi de la requête à Google reCAPTCHA | Context: {"url":"https:\/\/www.google.com\/recaptcha\/api\/siteverify","remote_ip":"127.0.0.1"}
+[2025-12-08 12:44:11] [INFO] [RECAPTCHA] Vérification reCAPTCHA réussie | Context: {"score":"N\/A","action":"N\/A"}
+[2025-12-08 12:44:11] [DEBUG] [EMAIL] Initialisation du service email
+[2025-12-08 13:07:42] [DEBUG] [REGISTRATION] Début des validations d'inscription | Context: {"email":"ailo.volle@gmail.com","pseudo":"Lupulus","has_recaptcha_response":true}
+[2025-12-08 13:07:42] [DEBUG] [RECAPTCHA] Début de la vérification reCAPTCHA | Context: {"response_length":1785,"remote_ip":"127.0.0.1"}
+[2025-12-08 13:07:42] [DEBUG] [RECAPTCHA] Envoi de la requête à Google reCAPTCHA | Context: {"url":"https:\/\/www.google.com\/recaptcha\/api\/siteverify","remote_ip":"127.0.0.1"}
+[2025-12-08 13:07:42] [INFO] [RECAPTCHA] Vérification reCAPTCHA réussie | Context: {"score":"N\/A","action":"N\/A"}
+[2025-12-08 13:07:42] [DEBUG] [EMAIL] Initialisation du service email
+[2025-12-08 13:07:42] [DEBUG] [EMAIL] Configuration du mailer SMTP
+[2025-12-08 13:07:42] [INFO] [EMAIL] Configuration SMTP terminée avec succès
+[2025-12-08 13:07:42] [INFO] [EMAIL] Service email initialisé avec succès | Context: {"smtp_host":"smtp.gmail.com","smtp_port":587,"from_email":"vclement.g4@gmail.com"}
+[2025-12-08 13:07:42] [DEBUG] [EMAIL] Début de l'envoi d'email de vérification | Context: {"email":"ailo.volle@gmail.com","name":"Cl\u00e9ment","token_length":64}
+[2025-12-08 13:07:42] [DEBUG] [EMAIL] URL de vérification générée | Context: {"url":"http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=80ca594d06a175d116d7a2dc12547c63f88d11ca11b59cdc078db9875a989b93","base_url":"http:\/\/localhost\/NextLevel\/website\/"}
+[2025-12-08 13:07:42] [DEBUG] [EMAIL] Tentative d'envoi de l'email de vérification
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: EHLO localhost\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250-smtp.gmail.com at your service, [80.15.66.159]\r\n250-SIZE 35882577\r\n250-8BITMIME\r\n250-STARTTLS\r\n250-ENHANCEDSTATUSCODES\r\n250-PIPELINING\r\n250 SMTPUTF8\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: STARTTLS\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 220 2.0.0 Ready to start TLS\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: EHLO localhost\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250-smtp.gmail.com at your service, [80.15.66.159]\r\n250-SIZE 35882577\r\n250-8BITMIME\r\n250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH\r\n250-ENHANCEDSTATUSCODES\r\n250-PIPELINING\r\n250 SMTPUTF8\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: AUTH LOGIN\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 334 VXNlcm5hbWU6\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: [credentials hidden]"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 334 UGFzc3dvcmQ6\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: [credentials hidden]"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 235 2.7.0 Accepted\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: MAIL FROM:<vclement.g4@gmail.com>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.1.0 OK 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: RCPT TO:<ailo.volle@gmail.com>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.1.5 OK 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: DATA\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 354 Go ahead 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Date: Mon, 8 Dec 2025 13:07:42 +0000\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: To: =?UTF-8?Q?Cl=C3=A9ment?= <ailo.volle@gmail.com>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: From: NextLevel Gaming <vclement.g4@gmail.com>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Subject: =?UTF-8?Q?V=C3=A9rification_de_votre_compte_NextLevel?=\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Message-ID: <ojuolmfxKKAPul9SJ5kYQLAVUcw8sCm8akySrNIoEeM@localhost>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: X-Mailer: PHPMailer 6.10.0 (https:\/\/github.com\/PHPMailer\/PHPMailer)\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: MIME-Version: 1.0\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: multipart\/alternative;\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:  boundary=\"b1=_ojuolmfxKKAPul9SJ5kYQLAVUcw8sCm8akySrNIoEeM\"\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_ojuolmfxKKAPul9SJ5kYQLAVUcw8sCm8akySrNIoEeM\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: text\/plain; charset=UTF-8\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Bonjour Cl\u00e9ment,\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Merci de vous \u00eatre inscrit sur NextLevel !\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Pour activer votre compte, cliquez sur ce lien : http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=80ca594d06a175d116d7a2dc12547c63f88d11ca11b59cdc078db9875a989b93\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Ce lien expire dans 24 heures.\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: L'\u00e9quipe NextLevel\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_ojuolmfxKKAPul9SJ5kYQLAVUcw8sCm8akySrNIoEeM\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: text\/html; charset=UTF-8\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <!DOCTYPE html>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <html>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <head>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <meta charset='UTF-8'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <style>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .container { max-width: 600px; margin: 0 auto; padding: 20px; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .header { background: #0C33C2; color: white; padding: 20px; text-align: center; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .content { padding: 30px 20px; background: #f9f9f9; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .button { display: inline-block; padding: 12px 30px; background: #FBBB67; color: #0C33C2; text-decoration: none; border-radius: 5px; font-weight: bold; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <\/style>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/head>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <body>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <div class='container'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='header'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <h1>NextLevel Gaming<\/h1>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='content'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <h2>Bonjour Cl\u00e9ment,<\/h2>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Merci de vous \u00eatre inscrit sur NextLevel ! Nous sommes ravis de vous accueillir dans notre communaut\u00e9 gaming.<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Pour activer votre compte et commencer \u00e0 profiter de tous nos services, veuillez cliquer sur le bouton ci-dessous :<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p style='text-align: center; margin: 30px 0;'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                         <a href='http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=80ca594d06a175d116d7a2dc12547c63f88d11ca11b59cdc078db9875a989b93' class='button'>V\u00e9rifier mon compte<\/a>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p><strong>Important :<\/strong> Ce lien expire dans 24 heures.<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Si vous n'arrivez pas \u00e0 cliquer sur le bouton, copiez et collez ce lien dans votre navigateur :<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p style='word-break: break-all; color: #0C33C2;'>http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=80ca594d06a175d116d7a2dc12547c63f88d11ca11b59cdc078db9875a989b93<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='footer'>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>\u00a9 2025 NextLevel Gaming. Tous droits r\u00e9serv\u00e9s.<\/p>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <\/div>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/body>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/html>\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_ojuolmfxKKAPul9SJ5kYQLAVUcw8sCm8akySrNIoEeM--\r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-08 13:07:43] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: .\r\n"}
+[2025-12-08 13:07:44] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.0.0 OK  1765199268 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:44] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: QUIT\r\n"}
+[2025-12-08 13:07:44] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 221 2.0.0 closing connection 5b1f17b1804b1-47a2e8fc130sm52981045e9.20 - gsmtp\r\n"}
+[2025-12-08 13:07:44] [INFO] [EMAIL] Email de vérification envoyé avec succès | Context: {"email":"ailo.volle@gmail.com","name":"Cl\u00e9ment"}
+[2025-12-11 22:49:33] [DEBUG] [REGISTRATION] Début des validations d'inscription | Context: {"email":"clement.volle@gmail.com","pseudo":"clement","has_recaptcha_response":true}
+[2025-12-11 22:49:33] [DEBUG] [RECAPTCHA] Début de la vérification reCAPTCHA | Context: {"response_length":1785,"remote_ip":"127.0.0.1"}
+[2025-12-11 22:49:33] [DEBUG] [RECAPTCHA] Envoi de la requête à Google reCAPTCHA | Context: {"url":"https:\/\/www.google.com\/recaptcha\/api\/siteverify","remote_ip":"127.0.0.1"}
+[2025-12-11 22:49:34] [INFO] [RECAPTCHA] Vérification reCAPTCHA réussie | Context: {"score":"N\/A","action":"N\/A"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] Initialisation du service email
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] Configuration du mailer SMTP
+[2025-12-11 22:49:34] [INFO] [EMAIL] Configuration SMTP terminée avec succès
+[2025-12-11 22:49:34] [INFO] [EMAIL] Service email initialisé avec succès | Context: {"smtp_host":"smtp.gmail.com","smtp_port":587,"from_email":"vclement.g4@gmail.com"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] Début de l'envoi d'email de vérification | Context: {"email":"clement.volle@gmail.com","name":"Clem","token_length":64}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] URL de vérification générée | Context: {"url":"http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=86732fc822c2b9ab0cb06af7084a5694023b5e5c39e04f8c3137d132ea115ffa","base_url":"http:\/\/localhost\/NextLevel\/website\/"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] Tentative d'envoi de l'email de vérification
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: EHLO localhost\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250-smtp.gmail.com at your service, [2a04:cec0:118f:9229:b997:1d8:8a67:268c]\r\n250-SIZE 35882577\r\n250-8BITMIME\r\n250-STARTTLS\r\n250-ENHANCEDSTATUSCODES\r\n250-PIPELINING\r\n250 SMTPUTF8\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: STARTTLS\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 220 2.0.0 Ready to start TLS\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: EHLO localhost\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250-smtp.gmail.com at your service, [2a04:cec0:118f:9229:b997:1d8:8a67:268c]\r\n250-SIZE 35882577\r\n250-8BITMIME\r\n250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH\r\n250-ENHANCEDSTATUSCODES\r\n250-PIPELINING\r\n250 SMTPUTF8\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: AUTH LOGIN\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 334 VXNlcm5hbWU6\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: [credentials hidden]"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 334 UGFzc3dvcmQ6\r\n"}
+[2025-12-11 22:49:34] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: [credentials hidden]"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 235 2.7.0 Accepted\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: MAIL FROM:<vclement.g4@gmail.com>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.1.0 OK 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: RCPT TO:<clement.volle@gmail.com>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.1.5 OK 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: DATA\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 354 Go ahead 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Date: Thu, 11 Dec 2025 22:49:34 +0000\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: To: Clem <clement.volle@gmail.com>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: From: NextLevel Gaming <vclement.g4@gmail.com>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Subject: =?UTF-8?Q?V=C3=A9rification_de_votre_compte_NextLevel?=\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Message-ID: <Vm79rQHQCrYJ312HdtsPpQ39aPWyGBmzMlo0PKwqA@localhost>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: X-Mailer: PHPMailer 6.10.0 (https:\/\/github.com\/PHPMailer\/PHPMailer)\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: MIME-Version: 1.0\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: multipart\/alternative;\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:  boundary=\"b1=_Vm79rQHQCrYJ312HdtsPpQ39aPWyGBmzMlo0PKwqA\"\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_Vm79rQHQCrYJ312HdtsPpQ39aPWyGBmzMlo0PKwqA\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: text\/plain; charset=UTF-8\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Bonjour Clem,\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Merci de vous \u00eatre inscrit sur NextLevel !\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Pour activer votre compte, cliquez sur ce lien : http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=86732fc822c2b9ab0cb06af7084a5694023b5e5c39e04f8c3137d132ea115ffa\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Ce lien expire dans 24 heures.\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: L'\u00e9quipe NextLevel\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_Vm79rQHQCrYJ312HdtsPpQ39aPWyGBmzMlo0PKwqA\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Type: text\/html; charset=UTF-8\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: Content-Transfer-Encoding: 8bit\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <!DOCTYPE html>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <html>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <head>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <meta charset='UTF-8'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <style>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .container { max-width: 600px; margin: 0 auto; padding: 20px; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .header { background: #0C33C2; color: white; padding: 20px; text-align: center; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .content { padding: 30px 20px; background: #f9f9f9; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .button { display: inline-block; padding: 12px 30px; background: #FBBB67; color: #0C33C2; text-decoration: none; border-radius: 5px; font-weight: bold; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <\/style>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/head>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <body>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <div class='container'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='header'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <h1>NextLevel Gaming<\/h1>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='content'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <h2>Bonjour Clem,<\/h2>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Merci de vous \u00eatre inscrit sur NextLevel ! Nous sommes ravis de vous accueillir dans notre communaut\u00e9 gaming.<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Pour activer votre compte et commencer \u00e0 profiter de tous nos services, veuillez cliquer sur le bouton ci-dessous :<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p style='text-align: center; margin: 30px 0;'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                         <a href='http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=86732fc822c2b9ab0cb06af7084a5694023b5e5c39e04f8c3137d132ea115ffa' class='button'>V\u00e9rifier mon compte<\/a>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p><strong>Important :<\/strong> Ce lien expire dans 24 heures.<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>Si vous n'arrivez pas \u00e0 cliquer sur le bouton, copiez et collez ce lien dans votre navigateur :<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p style='word-break: break-all; color: #0C33C2;'>http:\/\/localhost\/NextLevel\/website\/\/authentification\/verify-email.php?token=86732fc822c2b9ab0cb06af7084a5694023b5e5c39e04f8c3137d132ea115ffa<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <div class='footer'>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                     <p>\u00a9 2025 NextLevel Gaming. Tous droits r\u00e9serv\u00e9s.<\/p>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:                 <\/div>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:             <\/div>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/body>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER:         <\/html>\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: --b1=_Vm79rQHQCrYJ312HdtsPpQ39aPWyGBmzMlo0PKwqA--\r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: \r\n"}
+[2025-12-11 22:49:35] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: .\r\n"}
+[2025-12-11 22:49:36] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 250 2.0.0 OK  1765493376 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:36] [DEBUG] [EMAIL] SMTP Debug [1] | Context: {"message":"CLIENT -> SERVER: QUIT\r\n"}
+[2025-12-11 22:49:36] [DEBUG] [EMAIL] SMTP Debug [2] | Context: {"message":"SERVER -> CLIENT: 221 2.0.0 closing connection 5b1f17b1804b1-47a8f49da20sm839035e9.5 - gsmtp\r\n"}
+[2025-12-11 22:49:36] [INFO] [EMAIL] Email de vérification envoyé avec succès | Context: {"email":"clement.volle@gmail.com","name":"Clem"}
